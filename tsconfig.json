@@ -1,0 +1,40 @@
+ 
+// {
+//   "compilerOptions": {
+//    // "target": "es5",
+//        "target": "es2017",
+
+//     "module": "esnext",
+//     "moduleResolution": "node",
+//     "jsx": "react",
+//     "esModuleInterop": true,
+//     "allowSyntheticDefaultImports": true,
+//     "strict": true,
+//     "lib": ["dom", "esnext"],
+//     "baseUrl": "src",
+//     "skipLibCheck": true,
+//     "noEmit": true,
+//     "forceConsistentCasingInFileNames": true
+//   },
+//   "include": ["src/**/*"],
+//   "exclude": ["node_modules"]
+// }
+{
+  "compilerOptions": {
+    "ignoreDeprecations": "6.0",
+    "target": "es2017",
+    "module": "esnext",
+    "moduleResolution": "node",
+    "jsx": "react",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "lib": ["dom", "esnext"],
+    "baseUrl": "src",
+    "skipLibCheck": true,
+    "noEmit": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules"]
+}
