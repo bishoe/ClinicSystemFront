@@ -1,0 +1,32 @@
+.tp-page { padding: 1.5rem; direction: rtl; }
+.tp-title { font-weight: 700; color: #1a2b4a; font-size: 1.25rem; margin: 0; }
+.tp-card { border: none; border-radius: 16px; overflow: hidden; }
+.tp-filter-bar { background: #f8faff; border-bottom: 1px solid #e8edf7; padding: 0.75rem 1.25rem; }
+.tp-loading { display: flex; justify-content: center; padding: 3rem; }
+
+.tp-table thead th {
+  background: #f0f4ff; color: #4a5568; font-size: 0.78rem;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  border-bottom: 2px solid #d6e0f7; white-space: nowrap; padding: 0.85rem 1rem;
+}
+.tp-row { transition: background 0.15s; }
+.tp-row:hover { background-color: #f7f9ff !important; }
+.tp-row td { vertical-align: middle; font-size: 0.875rem; padding: 0.8rem 1rem; border-bottom: 1px solid #f0f3fa; }
+
+.tp-plan-name { font-weight: 600; color: #1a2b4a; }
+.tp-patient { color: #4a5568; }
+.tp-type-badge {
+  background: linear-gradient(135deg, #e8f4fd, #d0e8ff);
+  color: #1a6fba; padding: 3px 10px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 600;
+}
+.tp-status-badge { font-size: 0.78rem; padding: 4px 10px; border-radius: 12px; }
+.tp-visit-badge { font-size: 0.78rem; padding: 4px 10px; border-radius: 12px; }
+
+.tp-progress-wrap { display: flex; align-items: center; gap: 8px; min-width: 90px; }
+.tp-progress-bar { flex: 1; height: 6px; background: #e8edf7; border-radius: 10px; overflow: hidden; }
+.tp-progress-fill { height: 100%; background: linear-gradient(90deg, #4facfe, #00f2fe); border-radius: 10px; transition: width 0.4s; }
+.tp-progress-pct { font-size: 0.75rem; font-weight: 700; color: #4a5568; white-space: nowrap; }
+
+.tp-modal-header { background: linear-gradient(135deg, #1a2b4a, #2d4a8a); color: white; }
+.tp-modal-header .btn-close { filter: invert(1); }

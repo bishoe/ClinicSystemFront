@@ -29,7 +29,18 @@ export default defineConfig(() => {
       
 
       })
-    ],
+    ],  server: {
+       port: 3000,
+                 https: false,  // ← ضيف ده
+
+    proxy: {
+      '/api': {
+        target: 'http://localhost:11787',
+        changeOrigin: true,
+      }
+    }
+  }
+,
 resolve: {
       alias: {
         'src': path.resolve(__dirname, 'src'),
@@ -38,11 +49,7 @@ resolve: {
       },
       extensions: ['.mjs', '.js', '.ts', '.jsx', '.tsx', '.json', '.scss'],
     },
-    server: {
-      port: 3000,
-          https: false,  // ← ضيف ده
-
-    },
+ 
     // إزالة esbuild وoptimizeDeps المُعقدة
   }
 })

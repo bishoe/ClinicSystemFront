@@ -49,13 +49,30 @@ const _nav = [
       { component: CNavItem, name: 'PermissionsPage', to: '/base/PermissionsPage' },
       { component: CNavItem, name: 'ClinicsPage', to: '/base/ClinicsPage' },
       { component: CNavItem, name: 'AppointmentTypesPage', to: '/base/AppointmentTypesPage' },
+       { component: CNavItem, name: 'PatientsPage', to: '/base/PatientsPage' },
+       { component: CNavItem, name: 'DoctorsPage', to: '/base/DoctorsPage' },
+       { component: CNavItem, name: 'EmployeesPage', to: '/base/EmployeesPage' },
+       { component: CNavItem, name: 'AppointmentsPage', to: '/base/AppointmentsPage' },
 
-            { component: CNavItem, name: 'PatientsPage', to: '/base/PatientsPage' },
+ { component: CNavItem, name: 'ShiftsPage', to: '/base/ShiftsPage' },
+  { component: CNavItem, name: 'ShiftSettingsPage', to: '/base/ShiftSettingsPage' },
+  { component: CNavItem, name: 'AttendancePage', to: '/base/AttendancePage' },
+   { component: CNavItem, name: 'MedicalRecordsPage', to: '/base/MedicalRecordsPage' },
+ 
+        { component: CNavItem, name: 'VisitDetailsPage', to: '/base/VisitDetailsPage' },
+
+           { component: CNavItem, name: 'MedicalAttachmentsPage', to: '/base/MedicalAttachmentsPage' },
+           
+ 
+{ component: CNavItem, name: 'MedicalRecordsPage', to: '/base/MedicalRecordsPage' },
+{ component: CNavItem, name: 'VisitDetailsPage', to: '/base/VisitDetailsPage' },
+{ component: CNavItem, name: 'TreatmentPlansPage', to: '/base/TreatmentPlansPage' },
+{ component: CNavItem, name: 'Inbodytab', to: '/base/Inbodytab' },
+{ component: CNavItem, name: 'Labresultstab', to: '/base/Labresultstab' },
+{ component: CNavItem, name: 'Imagingtab', to: '/base/Imagingtab' },
+       { component: CNavItem, name: 'standard-plans', to: '/base/standard-plans' },
 
 
-      
-
-      
       { component: CNavItem, name: 'ادارة الشيفت', to: '/base/ShiftManager' },
       { component: CNavItem, name: 'اعدادات الشيفت', to: '/base/shift-settings' },
       { component: CNavItem, name: 'تحويل يوزر الى فرع اخر', to: '/base/UserBranchTransfer' },

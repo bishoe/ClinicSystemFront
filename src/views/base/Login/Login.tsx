@@ -1,21 +1,35 @@
  
 import React, { useState } from "react";
-import { useMutation } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "./auth/AuthContext";
 import { LOGIN_MUTATION } from "./Loginquery";
+import { START_SHIFT } from "../Shifts/shiftQueries";
+import { GET_SHIFT_SETTINGS } from "../Shifts/shiftSettingsQueries";
  
 export const LoginPage: React.FC = () => {
-  const [username, setUsername] = useState("");
+ const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
 
-const [doLogin, { loading, error }] = useMutation(LOGIN_MUTATION, {
-onCompleted: (data) => {
+  // ① جلب الإعدادات من الـ Backend — منع التلاعب من الـ Frontend
+  const { data: settingsData } = useQuery(GET_SHIFT_SETTINGS, {
+    fetchPolicy: "network-only",
+    // ممكن تتحمّل حتى قبل Login لو الـ endpoint مش محمي
+    // لو محمي بـ [Authorize] — هتتجيب بعد Login في onCompleted
+  });
+
+  const [startShift] = useMutation(START_SHIFT);
+
+  const [doLogin, { loading, error }] = useMutation(LOGIN_MUTATION, {
+  onCompleted: async (data) => {
   const { user } = data.login;
-  // ← شيلنا permissions من هنا، هتتجيب أوتوماتيك من الـ AuthContext
+console.log("=== LOGIN USER DATA ===", user);
+console.log("employeeId:", user.employeeId);
+console.log("branchId:", user.branchId);
+console.log("userId:", user.userId);
   login({
     userID:     user.userId,
     username:   user.username,
@@ -25,20 +39,40 @@ onCompleted: (data) => {
     employeeId: user.employeeId ?? null,
     roleId:     user.RoleId ?? null,
   });
-  navigate("/dashboard");
-}, 
-  onError: (err) => {
-    console.error("login error:", err);
-  }
-});
 
+  // انتظر حتى يتسجل الـ cookie/token
+  await new Promise(resolve => setTimeout(resolve, 500));
+
+if (user.userId) {
+  try {
+    const result = await startShift({
+      variables: {
+        input: {
+          employeeID: user.employeeId ?? user.userId, // fallback لـ userId
+          clinicID:   user.branchId ?? 1,
+          userID:     user.userId,
+        }
+      }
+    });
+    console.log("shift result:", result.data?.startShift);
+  } catch (e) {
+    console.error("shift error:", e);
+  }
+}
+
+  navigate("/dashboard");
+
+    },
+    onError: (err) => {
+      console.error("login error:", err);
+    }
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!username || !password) return;
     doLogin({ variables: { username, password } });
   };
-
   return (
     <div className="min-vh-100 d-flex align-items-center justify-content-center bg-light">
       <div className="card shadow-sm" style={{ width: "100%", maxWidth: 420 }}>

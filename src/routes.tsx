@@ -12,6 +12,22 @@ import PermissionsPage from './views/base/Permissions/Permissionspage'
 import ClinicsPage from './views/base/clinic/ClinicsPage'
 import AppointmentTypesPage from './views/base/appointmentType/AppointmentTypesPage'
 import PatientsPage from './views/base/patient/PatientsPage'
+import DoctorsPage from './views/base/Doctor/DoctorsPage'
+import EmployeesPage from './views/base/Employee/Employeespage'
+import AppointmentsPage from './views/base/appointment/AppointmentsPage'
+import ShiftsPage from './views/base/Shifts/ShiftsPage'
+import ShiftSettingsPage from './views/base/Shifts/ShiftSettingsPage'
+import AttendancePage from './views/base/ATTENDANCE/AttendancePage'
+import MedicalRecordsPage from './views/base/medicalRecords/MedicalRecordsPage'
+  
+import TreatmentPlans from './views/treatmentPlans/TreatmentPlans'
+ import MedicalAttachmentsPage from './views/base/VisitDetails/MedicalAttachments/MedicalAttachmentsPage'
+import TreatmentPlansPage from './views/base/VisitDetails/TreatmentPlansPage/TreatmentPlansPage'
+import PatientRecordsDashboard from './views/base/PatientVisit/PatientRecordsDashboard'
+import CreatePatientVisit from './views/base/PatientVisit/CreatePatientVisit'
+import StandardTreatmentPlans from './views/base/PatientVisit/StandardTreatmentPlans'
+ 
+
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
 const Accordion = React.lazy(() => import('./views/base/accordion/Accordion'))
@@ -32,8 +48,8 @@ const ButtonGroups = React.lazy(() => import('./views/buttons/button-groups/Butt
 const Dropdowns = React.lazy(() => import('./views/buttons/dropdowns/Dropdowns'))
 const ChecksRadios = React.lazy(() => import('./views/forms/checks-radios/ChecksRadios'))
 const FloatingLabels = React.lazy(() => import('./views/forms/floating-labels/FloatingLabels'))
-const FormControl = React.lazy(() => import('./views/forms/form-control/FormControl'))
-const InputGroup = React.lazy(() => import('./views/forms/input-group/InputGroup'))
+// const FormControl = React.lazy(() => import('./views/forms/form-control/FormControl'))
+// const InputGroup = React.lazy(() => import('./views/forms/input-group/InputGroup'))
 const Layout = React.lazy(() => import('./views/forms/layout/Layout'))
 const Range = React.lazy(() => import('./views/forms/range/Range'))
 const Select = React.lazy(() => import('./views/forms/select/Select'))
@@ -66,10 +82,15 @@ const routes: RouteItem[] = [
    
 
   
- 
+
+
   // ── No-permission pages ───────────────────────────────────────────────────
   { path: '/base/LoginPage', name: 'تسجيل الدخول', element: LoginPage },
+ { path: '/base/patient-records', name: 'Patient Records', element: PatientRecordsDashboard },
+{ path: '/base/create-visit', name: 'Create Visit', element: CreatePatientVisit },
+{ path: '/patient-records/create-visit', name: 'Create Visit', element: CreatePatientVisit },
 
+{ path: '/base/standard-plans', name: 'Standard Plans', element: StandardTreatmentPlans },
   { 
   path: '/base/UserManager', 
   element: UserManager,
@@ -110,8 +131,44 @@ const routes: RouteItem[] = [
   element: PatientsPage,
   permission: Permissions.Patients.View 
 },
-   
-   
+{ 
+  path: '/base/DoctorsPage', 
+  element: DoctorsPage,
+  // permission: Permissions.Patients.View 
+},
+{ 
+  path: '/base/EmployeesPage', 
+  element: EmployeesPage,
+  // permission: Permissions.Patients.View 
+},
+{ 
+  path: '/base/AppointmentsPage', 
+  element: AppointmentsPage,
+  // permission: Permissions.Patients.View 
+},
+{ 
+  path: '/base/ShiftsPage', 
+    element: ShiftsPage,
+
+ },
+
+
+ 
+
+
+{ path: '/base/ShiftSettingsPage', element: ShiftSettingsPage },
+{ path: '/base/AttendancePage', element: AttendancePage },
+{ path: '/base/MedicalRecordsPage', element: MedicalRecordsPage },
+
+{ path: '/base/TreatmentPlans', element: TreatmentPlans },
+ 
+{ path: '/base/MedicalAttachmentsPage', element: MedicalAttachmentsPage },
+{ path: '/base/TreatmentPlansPage', element: TreatmentPlansPage },
+ 
+  
+  
+  
+
   // ── Theme / UI ────────────────────────────────────────────────────────────
   { path: '/theme', name: 'Theme', element: Colors, exact: true },
   { path: '/theme/colors', name: 'Colors', element: Colors },
@@ -125,12 +182,12 @@ const routes: RouteItem[] = [
   { path: '/buttons/dropdowns', name: 'Dropdowns', element: Dropdowns },
   { path: '/buttons/button-groups', name: 'Button Groups', element: ButtonGroups },
   { path: '/charts', name: 'Charts', element: Charts },
-  { path: '/forms', name: 'Forms', element: FormControl, exact: true },
-  { path: '/forms/form-control', name: 'Form Control', element: FormControl },
+  // { path: '/forms', name: 'Forms', element: FormControl, exact: true },
+  // { path: '/forms/form-control', name: 'Form Control', element: FormControl },
   { path: '/forms/select', name: 'Select', element: Select },
   { path: '/forms/checks-radios', name: 'Checks & Radios', element: ChecksRadios },
   { path: '/forms/range', name: 'Range', element: Range },
-  { path: '/forms/input-group', name: 'Input Group', element: InputGroup },
+  // { path: '/forms/input-group', name: 'Input Group', element: InputGroup },
   { path: '/forms/floating-labels', name: 'Floating Labels', element: FloatingLabels },
   { path: '/forms/layout', name: 'Layout', element: Layout },
   { path: '/forms/validation', name: 'Validation', element: Validation },
