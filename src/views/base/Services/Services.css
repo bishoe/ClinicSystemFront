@@ -1,0 +1,239 @@
+/* ═══════════════════════════════════════════════════════════════════
+   services.css  —  Services Module Styles
+   Compatible with CoreUI Free React Admin Template (light theme)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── CSS Variables ────────────────────────────────────────────── */
+:root {
+  --svc-primary:         #3B82F6;
+  --svc-primary-light:   #EFF6FF;
+  --svc-primary-dark:    #1D4ED8;
+  --svc-success:         #10B981;
+  --svc-success-light:   #ECFDF5;
+  --svc-warning:         #F59E0B;
+  --svc-warning-light:   #FFFBEB;
+  --svc-danger:          #EF4444;
+  --svc-danger-light:    #FEF2F2;
+  --svc-info:            #06B6D4;
+  --svc-info-light:      #ECFEFF;
+  --svc-border:          #E2E8F0;
+  --svc-bg:              #F8FAFC;
+  --svc-surface:         #FFFFFF;
+  --svc-text:            #1E293B;
+  --svc-text-muted:      #94A3B8;
+  --svc-radius:          12px;
+  --svc-radius-sm:       8px;
+  --svc-shadow:          0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+  --svc-shadow-md:       0 4px 16px rgba(0,0,0,.08), 0 1px 4px rgba(0,0,0,.04);
+}
+
+/* ── Base ─────────────────────────────────────────────────────── */
+.services-page {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  direction: rtl;
+  text-align: right;
+  color: var(--svc-text);
+}
+
+/* ── Page Header ─────────────────────────────────────────────── */
+.svc-title {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--svc-text);
+  letter-spacing: -.3px;
+}
+
+/* ── Add Button ──────────────────────────────────────────────── */
+.svc-btn-add {
+  background: linear-gradient(135deg, var(--svc-primary), var(--svc-primary-dark)) !important;
+  border: none !important;
+  border-radius: var(--svc-radius-sm) !important;
+  padding: .55rem 1.25rem !important;
+  font-weight: 600;
+  font-family: 'Cairo', sans-serif;
+  box-shadow: 0 4px 12px rgba(59,130,246,.35);
+  transition: transform .15s, box-shadow .15s;
+}
+.svc-btn-add:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(59,130,246,.45);
+}
+
+/* ── Filter Card ─────────────────────────────────────────────── */
+.svc-filter-card {
+  border-radius: var(--svc-radius) !important;
+  background: var(--svc-surface);
+}
+.svc-filter-card .form-control,
+.svc-filter-card .form-select,
+.svc-filter-card .input-group-text {
+  border-color: var(--svc-border);
+  font-family: 'Cairo', sans-serif;
+  font-size: .875rem;
+  border-radius: var(--svc-radius-sm);
+}
+.svc-filter-card .form-control:focus,
+.svc-filter-card .form-select:focus {
+  border-color: var(--svc-primary);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+}
+
+/* ── Service Card (Grid View) ────────────────────────────────── */
+.svc-card {
+  border-radius: var(--svc-radius) !important;
+  border: 1px solid var(--svc-border) !important;
+  background: var(--svc-surface);
+  transition: transform .2s, box-shadow .2s;
+  height: 100%;
+}
+.svc-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--svc-shadow-md) !important;
+}
+.svc-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--svc-primary-light);
+  color: var(--svc-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.svc-card-name {
+  font-weight: 600;
+  font-size: .95rem;
+  color: var(--svc-text);
+  margin-bottom: .1rem;
+}
+.svc-card-category {
+  font-size: .78rem;
+  color: var(--svc-text-muted);
+}
+.svc-card-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--svc-primary);
+}
+.svc-card-desc {
+  font-size: .82rem;
+  color: var(--svc-text-muted);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Category Badge ──────────────────────────────────────────── */
+.svc-category-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  background: var(--svc-info-light);
+  color: var(--svc-info);
+  padding: .18rem .55rem;
+  border-radius: 6px;
+  font-size: .75rem;
+  font-weight: 500;
+}
+
+/* ── Table Card ──────────────────────────────────────────────── */
+.svc-table-card {
+  border-radius: var(--svc-radius) !important;
+  overflow: hidden;
+}
+.svc-table {
+  font-family: 'Cairo', sans-serif;
+  font-size: .875rem;
+}
+.svc-table-head-row th {
+  background: var(--svc-bg) !important;
+  color: var(--svc-text-muted);
+  font-weight: 600;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  border-bottom: 2px solid var(--svc-border) !important;
+  padding: .75rem 1rem !important;
+}
+.svc-row td {
+  padding: .85rem 1rem !important;
+  vertical-align: middle;
+  border-color: var(--svc-border);
+  transition: background .15s;
+}
+.svc-table tbody tr:hover td {
+  background: var(--svc-primary-light);
+}
+.svc-inactive-row td {
+  opacity: .6;
+}
+
+/* ── Price cell ──────────────────────────────────────────────── */
+.svc-price {
+  font-weight: 600;
+  color: var(--svc-primary);
+}
+
+/* ── Modal ───────────────────────────────────────────────────── */
+.svc-modal-header {
+  background: linear-gradient(135deg, var(--svc-primary-light), #fff) !important;
+  border-bottom: 1px solid var(--svc-border) !important;
+  border-radius: var(--svc-radius) var(--svc-radius) 0 0 !important;
+}
+.modal-body .form-control,
+.modal-body .form-select {
+  border-color: var(--svc-border);
+  border-radius: var(--svc-radius-sm);
+  font-family: 'Cairo', sans-serif;
+  font-size: .875rem;
+}
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+  border-color: var(--svc-primary);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+}
+
+/* ── View Toggle ─────────────────────────────────────────────── */
+.svc-view-toggle .btn {
+  border-radius: var(--svc-radius-sm) !important;
+  padding: .35rem .65rem;
+  font-size: .85rem;
+}
+
+/* ── KPI Strip ───────────────────────────────────────────────── */
+.svc-kpi-strip {
+  background: var(--svc-surface);
+  border-radius: var(--svc-radius);
+  border: 1px solid var(--svc-border);
+  padding: 1rem 1.25rem;
+}
+.svc-kpi-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--svc-text);
+  font-family: 'Cairo', sans-serif;
+}
+.svc-kpi-label {
+  font-size: .78rem;
+  color: var(--svc-text-muted);
+}
+
+/* ── Loading ─────────────────────────────────────────────────── */
+.svc-loading {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .svc-title { font-size: 1.2rem; }
+  .svc-kpi-value { font-size: 1.1rem; }
+}

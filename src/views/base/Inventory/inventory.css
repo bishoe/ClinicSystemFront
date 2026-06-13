@@ -1,0 +1,385 @@
+/* ═══════════════════════════════════════════════════════════════════
+   inventory.css  —  Inventory Module Styles
+   Compatible with CoreUI Free React Admin Template (light theme)
+   Font: Cairo (Arabic) + Tajawal
+   ═══════════════════════════════════════════════════════════════════ */
+
+ 
+/* ── CSS Variables ────────────────────────────────────────────── */
+:root {
+  --inv-primary:         #3B82F6;
+  --inv-primary-light:   #EFF6FF;
+  --inv-primary-dark:    #1D4ED8;
+
+  --inv-success:         #10B981;
+  --inv-success-light:   #ECFDF5;
+
+  --inv-warning:         #F59E0B;
+  --inv-warning-light:   #FFFBEB;
+
+  --inv-danger:          #EF4444;
+  --inv-danger-light:    #FEF2F2;
+
+  --inv-info:            #06B6D4;
+  --inv-info-light:      #ECFEFF;
+
+  --inv-secondary:       #64748B;
+  --inv-secondary-light: #F8FAFC;
+
+  --inv-border:          #E2E8F0;
+  --inv-bg:              #F8FAFC;
+  --inv-surface:         #FFFFFF;
+  --inv-text:            #1E293B;
+  --inv-text-muted:      #94A3B8;
+
+  --inv-radius:          12px;
+  --inv-radius-sm:       8px;
+  --inv-shadow:          0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+  --inv-shadow-md:       0 4px 16px rgba(0,0,0,.08), 0 1px 4px rgba(0,0,0,.04);
+}
+
+/* ── Base / Direction ─────────────────────────────────────────── */
+.inventory-page,
+.suppliers-page,
+.inv-dashboard {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  direction: rtl;
+  text-align: right;
+  color: var(--inv-text);
+}
+
+/* ── Page Header ─────────────────────────────────────────────── */
+.inv-page-header {
+  padding-bottom: .25rem;
+}
+
+.inv-title {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--inv-text);
+  letter-spacing: -.3px;
+}
+
+/* ── Add Button ──────────────────────────────────────────────── */
+.inv-btn-add {
+  background: linear-gradient(135deg, var(--inv-primary), var(--inv-primary-dark)) !important;
+  border: none !important;
+  border-radius: var(--inv-radius-sm) !important;
+  padding: .55rem 1.25rem !important;
+  font-weight: 600;
+  font-family: 'Cairo', sans-serif;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, .35);
+  transition: transform .15s, box-shadow .15s;
+}
+
+.inv-btn-add:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(59, 130, 246, .45);
+}
+
+/* ── Filter Card ─────────────────────────────────────────────── */
+.inv-filter-card {
+  border-radius: var(--inv-radius) !important;
+  background: var(--inv-surface);
+}
+
+.inv-filter-card .form-control,
+.inv-filter-card .form-select,
+.inv-filter-card .input-group-text {
+  border-color: var(--inv-border);
+  font-family: 'Cairo', sans-serif;
+  font-size: .875rem;
+  border-radius: var(--inv-radius-sm);
+}
+
+.inv-filter-card .form-control:focus,
+.inv-filter-card .form-select:focus {
+  border-color: var(--inv-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .15);
+}
+
+/* ── Table Card ──────────────────────────────────────────────── */
+.inv-table-card {
+  border-radius: var(--inv-radius) !important;
+  overflow: hidden;
+}
+
+.inv-card-header {
+  background: var(--inv-surface) !important;
+  border-bottom: 1px solid var(--inv-border) !important;
+  padding: 1rem 1.25rem !important;
+  font-family: 'Cairo', sans-serif;
+}
+
+/* ── Table ───────────────────────────────────────────────────── */
+.inv-table {
+  font-family: 'Cairo', sans-serif;
+  font-size: .875rem;
+}
+
+.inv-table-head-row th {
+  background: var(--inv-bg) !important;
+  color: var(--inv-secondary);
+  font-weight: 600;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  border-bottom: 2px solid var(--inv-border) !important;
+  padding: .75rem 1rem !important;
+}
+
+.inv-row td {
+  padding: .85rem 1rem !important;
+  vertical-align: middle;
+  border-color: var(--inv-border);
+  transition: background .15s;
+}
+
+.inv-table tbody tr:hover td {
+  background: var(--inv-primary-light);
+}
+
+/* Low-stock row highlight */
+.inv-row--low-stock td {
+  background: var(--inv-danger-light) !important;
+}
+
+.inv-row--low-stock:hover td {
+  background: #FEE2E2 !important;
+}
+
+/* ── Item Icon ───────────────────────────────────────────────── */
+.inv-item-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--inv-primary-light);
+  color: var(--inv-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .8rem;
+  flex-shrink: 0;
+}
+
+/* ── Supplier Badge (inline) ─────────────────────────────────── */
+.inv-supplier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  background: var(--inv-info-light);
+  color: var(--inv-info);
+  padding: .2rem .6rem;
+  border-radius: 6px;
+  font-size: .8rem;
+  font-weight: 500;
+}
+
+/* ── Supplier Avatar ─────────────────────────────────────────── */
+.inv-supplier-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--inv-primary), var(--inv-info));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* ── Price ───────────────────────────────────────────────────── */
+.inv-price {
+  font-weight: 500;
+  color: var(--inv-secondary);
+}
+
+/* ── Contact Link ────────────────────────────────────────────── */
+.inv-contact-link {
+  color: var(--inv-primary);
+  text-decoration: none;
+  font-size: .82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .2rem;
+  transition: color .15s;
+}
+
+.inv-contact-link:hover {
+  color: var(--inv-primary-dark);
+  text-decoration: underline;
+}
+
+/* ── Loading State ───────────────────────────────────────────── */
+.inv-loading-state {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Modal ───────────────────────────────────────────────────── */
+.modal-content {
+  border-radius: var(--inv-radius) !important;
+  border: none !important;
+  box-shadow: var(--inv-shadow-md);
+  font-family: 'Cairo', sans-serif;
+}
+
+.inv-modal-header {
+  background: linear-gradient(135deg, var(--inv-primary-light), #fff) !important;
+  border-bottom: 1px solid var(--inv-border) !important;
+  border-radius: var(--inv-radius) var(--inv-radius) 0 0 !important;
+}
+
+.modal-header .modal-title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.modal-body .form-label {
+  font-weight: 500;
+  font-size: .85rem;
+  color: var(--inv-text);
+  margin-bottom: .35rem;
+}
+
+.modal-body .form-control,
+.modal-body .form-select {
+  border-color: var(--inv-border);
+  border-radius: var(--inv-radius-sm);
+  font-family: 'Cairo', sans-serif;
+  font-size: .875rem;
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+  border-color: var(--inv-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .15);
+}
+
+/* ── KPI Cards (Dashboard) ───────────────────────────────────── */
+.inv-kpi-card {
+  border-radius: var(--inv-radius) !important;
+  transition: transform .2s, box-shadow .2s;
+  background: var(--inv-surface) !important;
+}
+
+.inv-kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--inv-shadow-md) !important;
+}
+
+.inv-kpi-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.inv-kpi-icon--primary  { background: var(--inv-primary-light);   color: var(--inv-primary); }
+.inv-kpi-icon--success  { background: var(--inv-success-light);   color: var(--inv-success); }
+.inv-kpi-icon--danger   { background: var(--inv-danger-light);    color: var(--inv-danger); }
+.inv-kpi-icon--warning  { background: var(--inv-warning-light);   color: var(--inv-warning); }
+.inv-kpi-icon--info     { background: var(--inv-info-light);      color: var(--inv-info); }
+.inv-kpi-icon--secondary{ background: var(--inv-secondary-light); color: var(--inv-secondary); }
+
+.inv-kpi-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--inv-text);
+  line-height: 1.1;
+  font-family: 'Cairo', sans-serif;
+}
+
+.inv-kpi-title {
+  font-size: .8rem;
+  color: var(--inv-text-muted);
+  font-weight: 500;
+  margin-top: .15rem;
+}
+
+/* ── Colored top border for KPI cards ───────────────────────── */
+.inv-kpi-card--primary  { border-top: 3px solid var(--inv-primary) !important; }
+.inv-kpi-card--success  { border-top: 3px solid var(--inv-success) !important; }
+.inv-kpi-card--danger   { border-top: 3px solid var(--inv-danger) !important; }
+.inv-kpi-card--warning  { border-top: 3px solid var(--inv-warning) !important; }
+.inv-kpi-card--info     { border-top: 3px solid var(--inv-info) !important; }
+.inv-kpi-card--secondary{ border-top: 3px solid var(--inv-secondary) !important; }
+
+/* ── Detail Fields (Supplier Modal) ─────────────────────────── */
+.inv-detail-field {
+  background: var(--inv-bg);
+  border-radius: var(--inv-radius-sm);
+  padding: .75rem 1rem;
+  height: 100%;
+}
+
+.inv-detail-label {
+  display: block;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--inv-text-muted);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: .25rem;
+}
+
+.inv-detail-value {
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--inv-text);
+}
+
+/* ── Pagination ──────────────────────────────────────────────── */
+.page-item .page-link {
+  font-family: 'Cairo', sans-serif;
+  border-color: var(--inv-border);
+  color: var(--inv-text);
+  border-radius: 6px !important;
+  margin: 0 2px;
+  font-size: .82rem;
+}
+
+.page-item.active .page-link {
+  background: var(--inv-primary) !important;
+  border-color: var(--inv-primary) !important;
+  color: #fff !important;
+}
+
+.page-item .page-link:hover {
+  background: var(--inv-primary-light);
+  color: var(--inv-primary);
+}
+
+/* ── Toast ───────────────────────────────────────────────────── */
+.toast {
+  font-family: 'Cairo', sans-serif;
+  border-radius: var(--inv-radius-sm) !important;
+  min-width: 280px;
+}
+
+/* ── Badge overrides ─────────────────────────────────────────── */
+.badge {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 500;
+}
+
+/* ── Button ghost overrides ──────────────────────────────────── */
+.btn-ghost-warning { color: var(--inv-warning); }
+.btn-ghost-danger  { color: var(--inv-danger); }
+.btn-ghost-info    { color: var(--inv-info); }
+
+/* ── Responsive tweaks ───────────────────────────────────────── */
+@media (max-width: 768px) {
+  .inv-title { font-size: 1.25rem; }
+  .inv-kpi-value { font-size: 1.3rem; }
+  .inv-page-header { flex-direction: column; align-items: flex-start !important; gap: .75rem; }
+}

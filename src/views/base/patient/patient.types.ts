@@ -3,12 +3,13 @@
 export interface PatientListDto {
   patientID: number;
   fullName: string;
-  phoneNumber?: string;
   gender: string;
+  phoneNumber?: string;
   age: number;
   branchID?: number;
   branchName?: string;
   isActive: boolean;
+  lastVisitDate?: string;
 }
 
 export interface PatientDto {
@@ -74,8 +75,9 @@ export interface UpdatePatientInput {
 // ── Query/Mutation Response Types ────────────────────────────
 
 export interface GetPatientsQuery {
-  patients: PaginatedPatients;
+  patients: PatientListDto[];
 }
+
 
 export interface GetPatientQuery {
   patient: PatientDto | null;

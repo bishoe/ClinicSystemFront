@@ -1,30 +1,24 @@
 ﻿import { gql } from "@apollo/client";
 
-// â”€â”€ Queries â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-// HotChocolate converts: GetPatients â†’ patients, GetPatient â†’ patient
+ 
 
 export const GET_PATIENTS = gql`
   query GetPatients($filter: PatientSearchFilterInput) {
     patients(filter: $filter) {
-      items {
-        patientID
-        fullName
-        phoneNumber
-        gender
-        age
-        branchID
-        branchName
-        isActive
-      }
-      totalCount
-      page
-      pageSize
-      totalPages
+      patientID
+      fullName
+      gender
+      phoneNumber
+      age
+      branchID
+      branchName
+      isActive
+      lastVisitDate
     }
   }
 `;
-//bishoebackup2@gmail.com
 
+//bishoebackup2@gmail.com
 export const GET_PATIENT = gql`
   query GetPatient($patientId: Int!) {
     patient(patientId: $patientId) {
@@ -47,9 +41,7 @@ export const GET_PATIENT = gql`
   }
 `;
 
-// â”€â”€ Mutations â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-// HotChocolate converts: CreatePatient â†’ createPatient, etc.
-
+ 
 export const CREATE_PATIENT = gql`
   mutation CreatePatient($input: CreatePatientInput!) {
     createPatient(input: $input) {

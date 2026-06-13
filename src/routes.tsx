@@ -26,8 +26,32 @@ import TreatmentPlansPage from './views/base/VisitDetails/TreatmentPlansPage/Tre
 import PatientRecordsDashboard from './views/base/PatientVisit/PatientRecordsDashboard'
 import CreatePatientVisit from './views/base/PatientVisit/CreatePatientVisit'
 import StandardTreatmentPlans from './views/base/PatientVisit/StandardTreatmentPlans'
+import PatientHistoryPage from './views/base/PatientVisit/Patienthistory/Patienthistorypage'
+import Invoicespage from './views/base/Bill/Invoicespage'
+import ExpensesPage from './views/base/Bill/Expense/Expensespage'
+import InventoryPage from './views/base/Inventory/InventoryPage'
+import InventoryDashboard from './views/base/Inventory/InventoryDashboard'
+import SuppliersPage from './views/base/Suppliers/SuppliersPage'
+import ServicesPage from './views/base/Services/Servicespage'
+import AccountStatementPage from './views/base/Reports/AccountStatementPage'
+import RevenueReportPage from './views/base/Reports/RevenueReportPage/RevenueReportPage'
+import DebtReportPage from './views/base/Reports/Debtreportpage'
+import ExpenseReport from './views/base/Reports/ExpenseReport/ExpenseReport'
+import MostRequestedServices from './views/base/Reports/TopServices/MostRequestedServices'
+import NewPatientsReport from './views/base/Reports/NewPatients/NewPatientsReport'
+import InactivePatientsReport from './views/base/Reports/InactivePatients/InactivePatientsReport'
+import DailyWeeklyAppointmentsReport from './views/base/Reports/AppointmentsReport/DailyWeeklyAppointmentsReport'
+import CancellationReport from './views/base/Reports/CancellationReport/CancellationReport'
+import DoctorUtilizationReport from './views/base/Reports/DoctorUtilization/DoctorUtilizationReport'
+import PatientProfilePage from './views/base/Reports/Patientprofile/Patientprofilepage'
+import TreatmentPlansReport from './views/base/Reports/treatmentPlanReport/TreatmentPlansReport'
+import InBodyTrackingPage from './views/base/Reports/InBodyTracking/InBodyTrackingPage'
+import MostPrescribedDrugs from './views/base/Reports/MostPrescribedDrugs/MostPrescribedDrugs'
+import EmployeeAttendanceReport from './views/base/Reports/EmployeeAttendanceReport/EmployeeAttendanceReport'
+import EmployeeShiftsReport from './views/base/Reports/EmployeeShiftsReport/EmployeeShiftsReport'
+import InventoryReportPage from './views/base/Reports/INVENTORYREPORT/InventoryReportPage'
  
-
+// #region Lazy-loaded components;
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
 const Accordion = React.lazy(() => import('./views/base/accordion/Accordion'))
@@ -64,7 +88,7 @@ const Alerts = React.lazy(() => import('./views/notifications/alerts/Alerts'))
 const Badges = React.lazy(() => import('./views/notifications/badges/Badges'))
 const Modals = React.lazy(() => import('./views/notifications/modals/Modals'))
 const Toasts = React.lazy(() => import('./views/notifications/toasts/Toasts'))
-
+//#endregion
 const Widgets = React.lazy(() => import('./views/widgets/Widgets'))
 interface RouteItem {
   path: string;
@@ -78,18 +102,56 @@ const routes: RouteItem[] = [
   { path: '/', exact: true, name: 'Home' },
   { path: '/dashboard', name: 'Dashboard', element: Dashboard },
 
-  // ── Reports ──────────────────────────────────────────────────────────────
-   
-
-  
-
-
+ 
   // ── No-permission pages ───────────────────────────────────────────────────
   { path: '/base/LoginPage', name: 'تسجيل الدخول', element: LoginPage },
  { path: '/base/patient-records', name: 'Patient Records', element: PatientRecordsDashboard },
 { path: '/base/create-visit', name: 'Create Visit', element: CreatePatientVisit },
 { path: '/patient-records/create-visit', name: 'Create Visit', element: CreatePatientVisit },
 
+{ path: '/base/InventoryPage', name: 'InventoryPage', element: InventoryPage },
+{ path: '/base/InventoryDashboard', name: 'InventoryDashboard', element: InventoryDashboard },
+{ path: '/base/SuppliersPage', name: 'SuppliersPage', element: SuppliersPage },
+{ path: '/base/AccountStatementPage', name: 'AccountStatementPage', element: AccountStatementPage },
+{ path: '/base/RevenueReportPage', name: 'RevenueReportPage', element: RevenueReportPage },
+
+
+{ path: '/base/DebtReportPage', name: 'DebtReportPage', element: DebtReportPage },
+
+{ path: '/base/ExpenseReport', name: 'ExpenseReport', element: ExpenseReport },
+{ path: '/base/MostRequestedServices', name: 'MostRequestedServices', element: MostRequestedServices },
+{ path: '/base/InventoryReportPage', name: 'InventoryReportPage', element: InventoryReportPage },
+
+
+ 
+{ path: '/base/NewPatientsReport', name: 'NewPatientsReport', element: NewPatientsReport },
+
+{ path: '/base/InactivePatientsReport', name: 'InactivePatientsReport', element: InactivePatientsReport },
+
+{ path: '/base/DailyWeeklyAppointmentsReport', name: 'DailyWeeklyAppointmentsReport', element: DailyWeeklyAppointmentsReport },
+
+{ path: '/base/CancellationReport', name: 'CancellationReport', element: CancellationReport },
+
+{ path: '/base/DoctorUtilizationReport', name: 'DoctorUtilizationReport', element: DoctorUtilizationReport },
+
+{ path: '/base/PatientProfilePage', name: 'PatientProfilePage', element: PatientProfilePage },
+
+{ path: '/base/TreatmentPlansReport', name: 'TreatmentPlansReport', element: TreatmentPlansReport },
+
+{ path: '/base/InBodyTrackingPage', name: 'InBodyTrackingPage', element: InBodyTrackingPage },
+
+{ path: '/base/MostPrescribedDrugs', name: 'MostPrescribedDrugs', element: MostPrescribedDrugs },
+
+{ path: '/base/EmployeeAttendanceReport', name: 'EmployeeAttendanceReport', element: EmployeeAttendanceReport },
+
+{ path: '/base/EmployeeShiftsReport', name: 'EmployeeShiftsReport', element: EmployeeShiftsReport },
+
+
+
+
+
+{ path: '/base/PatientHistoryPage', name: 'PatientHistoryPage', element: PatientHistoryPage },
+ 
 { path: '/base/standard-plans', name: 'Standard Plans', element: StandardTreatmentPlans },
   { 
   path: '/base/UserManager', 
@@ -152,8 +214,10 @@ const routes: RouteItem[] = [
 
  },
 
-
+{ path: '/base/Invoicespage', element: Invoicespage },
  
+ { path: '/base/ExpensesPage', element: ExpensesPage },
+
 
 
 { path: '/base/ShiftSettingsPage', element: ShiftSettingsPage },
@@ -164,7 +228,8 @@ const routes: RouteItem[] = [
  
 { path: '/base/MedicalAttachmentsPage', element: MedicalAttachmentsPage },
 { path: '/base/TreatmentPlansPage', element: TreatmentPlansPage },
- 
+ { path: '/base/ServicesPage', element: ServicesPage },
+
   
   
   

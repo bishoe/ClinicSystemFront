@@ -1,4 +1,3 @@
- 
 import React, { useState, useEffect, useRef } from "react";
 import { useMutation, useQuery, useLazyQuery } from "@apollo/client";
 import { CREATE_APPOINTMENT, UPDATE_APPOINTMENT } from "./appointmentQueries";
@@ -6,13 +5,11 @@ import { GET_DOCTORS } from "../Doctor/doctorOperations";
 import { GET_PATIENTS } from "../patient/patientOperations";
 import { GET_CLINICS, SEARCH_CLINICS } from "../clinic/clinics";
 import { GET_APPOINTMENT_TYPES, SEARCH_APPOINTMENT_TYPES } from "../appointmentType/appointmentTypes";
- 
-// ─── Searchable Dropdown Component ───────────────────────────────────────────
 
 interface DropdownOption {
   value: number;
   label: string;
-  sub?: string; // optional subtitle (e.g. specialization for doctor)
+  sub?: string;
 }
 
 interface SearchableDropdownProps {
@@ -46,28 +43,7 @@ function SearchableDropdown({
 }: SearchableDropdownProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-const [typeSearch,  setTypeSearch]  = useState("");
 
-
- const { data: allTypesData, loading: allTypesLoading } = useQuery(GET_APPOINTMENT_TYPES, {
-  skip: !!typeSearch,
-});
-const { data: searchedTypesData, loading: searchedTypesLoading } = useQuery(SEARCH_APPOINTMENT_TYPES, {
-  variables: { keyword: typeSearch },
-  skip: !typeSearch,
-});
-const rawTypes = typeSearch
-  ? (searchedTypesData?.searchAppointmentTypes ?? [])
-  : (allTypesData?.appointmentTypes ?? []);
-const typeOptions: DropdownOption[] = rawTypes
-  .filter((t: any) => t.isActive && !t.isDeleted)
-  .map((t: any) => ({
-    value: t.appointmentTypeID,
-    label: t.typeName,
-    sub: `${t.defaultDurationMinutes} دقيقة`,
-  }));
-const typesLoading = allTypesLoading || searchedTypesLoading;
-  // Close on outside click
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
@@ -87,7 +63,6 @@ const typesLoading = allTypesLoading || searchedTypesLoading;
           <i className={`fas ${icon} text-primary`}></i>
         </span>
 
-        {/* If a value is selected, show the selected label with a clear button */}
         {value !== "" ? (
           <div
             className="form-control d-flex align-items-center justify-content-between"
@@ -109,7 +84,6 @@ const typesLoading = allTypesLoading || searchedTypesLoading;
           />
         )}
 
-        {/* Dropdown list */}
         {open && value === "" && (
           <div
             className="dropdown-menu show w-100 shadow-sm border-0 mt-1 p-0"
@@ -154,8 +128,6 @@ const typesLoading = allTypesLoading || searchedTypesLoading;
   );
 }
 
-// ─── Main Modal ───────────────────────────────────────────────────────────────
-
 interface Props {
   appointment?: any;
   onClose: () => void;
@@ -166,9 +138,9 @@ export default function AppointmentModal({ appointment, onClose, onSaved }: Prop
   const isEdit = !!appointment;
 
   const [form, setForm] = useState({
-    patientID:           appointment?.patientID         ?? ("" as number | ""),
-    doctorID:            appointment?.doctorID          ?? ("" as number | ""),
-    clinicID:            appointment?.clinicID          ?? ("" as number | ""),
+    patientID:           appointment?.patientID           ?? ("" as number | ""),
+    doctorID:            appointment?.doctorID            ?? ("" as number | ""),
+    clinicID:            appointment?.clinicID            ?? ("" as number | ""),
     appointmentTypeID:   appointment?.appointmentTypeID ?? ("" as number | ""),
     appointmentDateTime: appointment?.appointmentDateTime
       ? new Date(appointment.appointmentDateTime).toISOString().slice(0, 16)
@@ -180,17 +152,15 @@ export default function AppointmentModal({ appointment, onClose, onSaved }: Prop
 
   const [errors, setErrors] = useState<string[]>([]);
 
-  // ── Search states ──
   const [patientSearch,  setPatientSearch]  = useState("");
   const [doctorSearch,   setDoctorSearch]   = useState("");
   const [clinicSearch,   setClinicSearch]   = useState("");
+  const [typeSearch,     setTypeSearch]     = useState("");
 
-  // ── Selected labels (to display after selection) ──
   const [patientLabel,  setPatientLabel]  = useState(appointment?.patientName ?? "");
   const [doctorLabel,   setDoctorLabel]   = useState(appointment?.doctorName  ?? "");
   const [clinicLabel,   setClinicLabel]   = useState(appointment?.clinicName  ?? "");
 
-  // ─── Fetch Doctors ───
   const { data: doctorData, loading: doctorsLoading } = useQuery(GET_DOCTORS, {
     variables: {
       filter: {
@@ -209,7 +179,6 @@ export default function AppointmentModal({ appointment, onClose, onSaved }: Prop
     sub:    d.specialization,
   }));
 
-  // ─── Fetch Patients ───
   const { data: patientData, loading: patientsLoading } = useQuery(GET_PATIENTS, {
     variables: {
       filter: {
@@ -222,13 +191,14 @@ export default function AppointmentModal({ appointment, onClose, onSaved }: Prop
     skip: !patientSearch && form.patientID !== "",
   });
 
-  const patientOptions: DropdownOption[] = (patientData?.patients?.items ?? []).map((p: any) => ({
+  const patientOptions: DropdownOption[] = (patientData?.patients ?? []).map((p: any) => ({
     value: p.patientID,
     label: p.fullName,
     sub:   `${p.phoneNumber ?? ""}${p.age ? " | " + p.age + " سنة" : ""}`,
   }));
 
-  // ─── Fetch Clinics ───
+  console.log("Fetched patients:", patientData?.patients);
+
   const { data: allClinicsData, loading: allClinicsLoading } = useQuery(GET_CLINICS, {
     skip: !!clinicSearch,
   });
@@ -251,10 +221,28 @@ export default function AppointmentModal({ appointment, onClose, onSaved }: Prop
     }));
 
   const clinicsLoading = allClinicsLoading || searchedClinicsLoading;
-const { data: typesData } = useQuery(GET_APPOINTMENT_TYPES);
-const appointmentTypes = typesData?.appointmentTypes ?? [];
 
-  // ─── Mutations ───
+  const { data: allTypesData, loading: allTypesLoading } = useQuery(GET_APPOINTMENT_TYPES, {
+    skip: !!typeSearch,
+  });
+
+  const { data: searchedTypesData, loading: searchedTypesLoading } = useQuery(SEARCH_APPOINTMENT_TYPES, {
+    variables: { keyword: typeSearch },
+    skip: !typeSearch,
+  });
+
+  const rawTypes = typeSearch
+    ? (searchedTypesData?.searchAppointmentTypes ?? [])
+    : (allTypesData?.appointmentTypes ?? []);
+
+  const typeOptions: DropdownOption[] = rawTypes
+    .filter((t: any) => t.isActive && !t.isDeleted)
+    .map((t: any) => ({
+      value: t.appointmentTypeID,
+      label: t.typeName,
+      sub: `${t.defaultDurationMinutes} دقيقة`,
+    }));
+
   const [create, { loading: creating }] = useMutation(CREATE_APPOINTMENT, {
     onCompleted: (d) => {
       if (d.createAppointment.success) onSaved();
@@ -269,28 +257,29 @@ const appointmentTypes = typesData?.appointmentTypes ?? [];
     },
   });
 
- const handleSubmit = () => {
-  if (!form.patientID || !form.doctorID || !form.appointmentDateTime) {
-    setErrors(["يرجى ملء الحقول المطلوبة: المريض، الطبيب، والتاريخ"]);
-    return;
-  }
+  const handleSubmit = () => {
+    if (!form.patientID || !form.doctorID || !form.appointmentDateTime) {
+      setErrors(["يرجى ملء الحقول المطلوبة: המريض، الطبيب، والتاريخ"]);
+      return;
+    }
 
-  const payload = {
-    ...form,
-    appointmentDateTime: new Date(form.appointmentDateTime),
-    patientID:         +form.patientID,
-    doctorID:          +form.doctorID,
-    clinicID:          form.clinicID !== "" ? +form.clinicID : null,
-    appointmentTypeID: form.appointmentTypeID !== "" ? +form.appointmentTypeID : null,
-    durationMinutes:   +form.durationMinutes,
+    const payload = {
+      ...form,
+      appointmentDateTime: new Date(form.appointmentDateTime),
+      patientID:   +form.patientID,
+      doctorID:    +form.doctorID,
+      clinicID:    form.clinicID !== "" ? +form.clinicID : null,
+      appointmentTypeID: form.appointmentTypeID !== "" ? +form.appointmentTypeID : null,
+      durationMinutes:   +form.durationMinutes,
+    };
+
+    if (isEdit) {
+      update({ variables: { input: { appointmentID: appointment.appointmentID, ...payload } } });
+    } else {
+      create({ variables: { input: payload } });
+    }
   };
 
-  if (isEdit) {
-    update({ variables: { input: { appointmentID: appointment.appointmentID, ...payload } } });
-  } else {
-    create({ variables: { input: payload } });
-  }
-};
   const loading = creating || updating;
 
   return (
@@ -298,7 +287,6 @@ const appointmentTypes = typesData?.appointmentTypes ?? [];
       <div className="modal-dialog modal-lg modal-dialog-centered">
         <div className="modal-content border-0 shadow-lg">
 
-          {/* ─── Header ─── */}
           <div
             className="modal-header border-0"
             style={{ background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)" }}
@@ -310,7 +298,6 @@ const appointmentTypes = typesData?.appointmentTypes ?? [];
             <button className="btn-close btn-close-white" onClick={onClose}></button>
           </div>
 
-          {/* ─── Body ─── */}
           <div className="modal-body p-4">
             {errors.length > 0 && (
               <div className="alert alert-danger">
@@ -324,7 +311,6 @@ const appointmentTypes = typesData?.appointmentTypes ?? [];
 
             <div className="row g-3">
 
-              {/* ── Patient Searchable Dropdown ── */}
               <SearchableDropdown
                 label="المريض"
                 icon="fa-user"
@@ -348,7 +334,6 @@ const appointmentTypes = typesData?.appointmentTypes ?? [];
                 }}
               />
 
-              {/* ── Doctor Searchable Dropdown ── */}
               <SearchableDropdown
                 label="الطبيب"
                 icon="fa-user-md"
@@ -372,7 +357,6 @@ const appointmentTypes = typesData?.appointmentTypes ?? [];
                 }}
               />
 
-              {/* ── Clinic Searchable Dropdown ── */}
               <SearchableDropdown
                 label="العيادة"
                 icon="fa-hospital"
@@ -395,24 +379,25 @@ const appointmentTypes = typesData?.appointmentTypes ?? [];
                 }}
               />
 
-              {/* ── Appointment Type (plain input — keep as-is or extend later) ── */}
               <div className="col-md-6">
                 <label className="form-label fw-medium">نوع الموعد</label>
                 <div className="input-group">
                   <span className="input-group-text">
                     <i className="fas fa-tag text-primary"></i>
                   </span>
-                 <select className="form-select" value={form.appointmentTypeID}
-  onChange={(e) => setForm((f) => ({ ...f, appointmentTypeID: e.target.value }))}>
-  <option value="">-- اختر نوع الموعد --</option>
-  {appointmentTypes.filter((t: any) => t.isActive).map((t: any) => (
-    <option key={t.appointmentTypeID} value={t.appointmentTypeID}>{t.typeName}</option>
-  ))}
-</select>
+                  <select
+                    className="form-select"
+                    value={form.appointmentTypeID}
+                    onChange={(e) => setForm((f) => ({ ...f, appointmentTypeID: e.target.value }))}
+                  >
+                    <option value="">-- اختر نوع الموعد --</option>
+                    {typeOptions.map((t) => (
+                      <option key={t.value} value={t.value}>{t.label}</option>
+                    ))}
+                  </select>
                 </div>
               </div>
 
-              {/* ── Date & Time ── */}
               <div className="col-md-6">
                 <label className="form-label fw-medium">
                   التاريخ والوقت <span className="text-danger">*</span>
@@ -432,7 +417,6 @@ const appointmentTypes = typesData?.appointmentTypes ?? [];
                 </div>
               </div>
 
-              {/* ── Duration ── */}
               <div className="col-md-6">
                 <label className="form-label fw-medium">المدة (دقيقة)</label>
                 <div className="input-group">
@@ -453,7 +437,6 @@ const appointmentTypes = typesData?.appointmentTypes ?? [];
                 </div>
               </div>
 
-              {/* ── Status (edit only) ── */}
               {isEdit && (
                 <div className="col-md-6">
                   <label className="form-label fw-medium">الحالة</label>
@@ -469,7 +452,6 @@ const appointmentTypes = typesData?.appointmentTypes ?? [];
                 </div>
               )}
 
-              {/* ── Reason ── */}
               <div className="col-12">
                 <label className="form-label fw-medium">سبب الزيارة</label>
                 <textarea
@@ -483,7 +465,6 @@ const appointmentTypes = typesData?.appointmentTypes ?? [];
             </div>
           </div>
 
-          {/* ─── Footer ─── */}
           <div className="modal-footer border-0 bg-light">
             <button className="btn btn-light px-4" onClick={onClose}>إلغاء</button>
             <button

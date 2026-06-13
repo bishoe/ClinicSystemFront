@@ -59,8 +59,10 @@ const PatientsPage: React.FC = () => {
     notifyOnNetworkStatusChange: true,
   });
 
-  const patients = data?.patients?.items ?? [];
-  const pagination = data?.patients;
+const patients = data?.patients ?? [];
+const pagination = { totalPages: 1, totalCount: patients.length };
+ // مفيش pagination من الـ backend دلوقتي
+
 
   // ── Mutations ──────────────────────────────────────────────
   const [deletePatient, { loading: deleting }] = useMutation<DeletePatientMutation>(DELETE_PATIENT, {

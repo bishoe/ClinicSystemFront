@@ -17,6 +17,7 @@ import {
 } from '@coreui/icons'
 import { CNavGroup, CNavItem, CNavTitle } from '@coreui/react'
 import UserManager from 'views/base/Login/UserManager'
+import RevenueReportPage from 'views/base/Reports/RevenueReportPage/RevenueReportPage'
  
 const _nav = [
   // ── Dashboard ─────────────────────────────────────────────────────────────
@@ -57,26 +58,58 @@ const _nav = [
  { component: CNavItem, name: 'ShiftsPage', to: '/base/ShiftsPage' },
   { component: CNavItem, name: 'ShiftSettingsPage', to: '/base/ShiftSettingsPage' },
   { component: CNavItem, name: 'AttendancePage', to: '/base/AttendancePage' },
-   { component: CNavItem, name: 'MedicalRecordsPage', to: '/base/MedicalRecordsPage' },
  
         { component: CNavItem, name: 'VisitDetailsPage', to: '/base/VisitDetailsPage' },
-
-           { component: CNavItem, name: 'MedicalAttachmentsPage', to: '/base/MedicalAttachmentsPage' },
-           
  
 { component: CNavItem, name: 'MedicalRecordsPage', to: '/base/MedicalRecordsPage' },
 { component: CNavItem, name: 'VisitDetailsPage', to: '/base/VisitDetailsPage' },
 { component: CNavItem, name: 'TreatmentPlansPage', to: '/base/TreatmentPlansPage' },
-{ component: CNavItem, name: 'Inbodytab', to: '/base/Inbodytab' },
-{ component: CNavItem, name: 'Labresultstab', to: '/base/Labresultstab' },
-{ component: CNavItem, name: 'Imagingtab', to: '/base/Imagingtab' },
-       { component: CNavItem, name: 'standard-plans', to: '/base/standard-plans' },
+        { component: CNavItem, name: 'standard-plans', to: '/base/standard-plans' },
+       { component: CNavItem, name: 'PatientHistoryPage', to: '/base/PatientHistoryPage' },
+
+       { component: CNavItem, name: 'Invoicespage', to: '/base/Invoicespage' },
+        { component: CNavItem, name: 'ExpensesPage', to: '/base/ExpensesPage' },
 
 
-      { component: CNavItem, name: 'ادارة الشيفت', to: '/base/ShiftManager' },
-      { component: CNavItem, name: 'اعدادات الشيفت', to: '/base/shift-settings' },
-      { component: CNavItem, name: 'تحويل يوزر الى فرع اخر', to: '/base/UserBranchTransfer' },
-    ],
+  { component: CNavItem, name: 'InventoryPage', to: '/base/InventoryPage' },
+
+           { component: CNavItem, name: 'InventoryDashboard', to: '/base/InventoryDashboard' },
+           { component: CNavItem, name: 'SuppliersPage', to: '/base/SuppliersPage' }, 
+           { component: CNavItem, name: 'ServicesPage', to: '/base/ServicesPage' }, 
+          
+         { component: CNavItem, name: 'AccountStatementPage', to: '/base/AccountStatementPage' }, 
+         { component: CNavItem, name: 'RevenueReportPage', to: '/base/RevenueReportPage' }, 
+
+        { component: CNavItem, name: 'DebtReportPage', to: '/base/DebtReportPage' }, 
+        { component: CNavItem, name: 'ExpenseReport', to: '/base/ExpenseReport' }, 
+
+           { component: CNavItem, name: 'MostRequestedServices', to: '/base/MostRequestedServices' }, 
+
+      { component: CNavItem, name: 'NewPatientsReport', to: '/base/NewPatientsReport' }, 
+
+       { component: CNavItem, name: 'InactivePatientsReport', to: '/base/InactivePatientsReport' }, 
+
+            { component: CNavItem, name: 'DailyWeeklyAppointmentsReport', to: '/base/DailyWeeklyAppointmentsReport' }, 
+
+    { component: CNavItem, name: 'CancellationReport', to: '/base/CancellationReport' }, 
+
+    { component: CNavItem, name: 'DoctorUtilizationReport', to: '/base/DoctorUtilizationReport' }, 
+
+    { component: CNavItem, name: 'PatientProfilePage', to: '/base/PatientProfilePage' }, 
+
+          { component: CNavItem, name: 'TreatmentPlansReport', to: '/base/TreatmentPlansReport' }, 
+
+ { component: CNavItem, name: 'InBodyTrackingPage', to: '/base/InBodyTrackingPage' }, 
+ { component: CNavItem, name: 'MostPrescribedDrugs', to: '/base/MostPrescribedDrugs' }, 
+ { component: CNavItem, name: 'EmployeeAttendanceReport', to: '/base/EmployeeAttendanceReport' }, 
+
+ { component: CNavItem, name: 'EmployeeShiftsReport', to: '/base/EmployeeShiftsReport' }, 
+
+       { component: CNavItem, name: 'InventoryReportPage', to: '/base/InventoryReportPage' }, 
+
+      
+      
+      ],
   },
 
   // ── المنتجات والمخزون ──────────────────────────────────────────────────────
@@ -104,116 +137,6 @@ const _nav = [
     ],
   },
 
-  // ── الموردون ──────────────────────────────────────────────────────────────
-  {
-    component: CNavTitle,
-    name: 'الموردون',
-  },
-  {
-    component: CNavGroup,
-    name: 'الموردون',
-    icon: <CIcon icon={cilPuzzle} customClassName="nav-icon" />,
-    items: [
-      { component: CNavItem, name: 'ادارة الموردين', to: '/base/VendorManager' },
-      { component: CNavItem, name: 'استلام المنتجات', to: '/base/ReceivedProducts' },
-      { component: CNavItem, name: 'اذن دخول منتج', to: '/base/GoodEntryPermitManager' },
-      { component: CNavItem, name: 'اذن خروج منتج', to: '/base/GoodExitPermitManager' },
-      { component: CNavItem, name: 'وجهات خروج المنتجات', to: '/base/DestinationManager' },
-    ],
-  },
-
-  // ── العملاء ───────────────────────────────────────────────────────────────
-  {
-    component: CNavTitle,
-    name: 'العملاء',
-  },
-  {
-    component: CNavGroup,
-    name: 'العملاء',
-    icon: <CIcon icon={cilPuzzle} customClassName="nav-icon" />,
-    items: [
-      { component: CNavItem, name: 'ادارة العملاء', to: '/base/Customer' },
-      { component: CNavItem, name: 'قائمة العملاء', to: '/base/CustomersList' },
-      { component: CNavItem, name: 'نقاط الولاء', to: '/base/LoyaltyProgramManager' },
-    ],
-  },
-
-  // ── الطلبات والفواتير ─────────────────────────────────────────────────────
-  {
-    component: CNavTitle,
-    name: 'الطلبات والفواتير',
-  },
-  {
-    component: CNavGroup,
-    name: 'الطلبات والفواتير',
-    icon: <CIcon icon={cilPuzzle} customClassName="nav-icon" />,
-    items: [
-      { component: CNavItem, name: 'عمل اوردر', to: '/base/OrderManager' },
-      { component: CNavItem, name: 'قائمة الطلبات', to: '/base/OrdersList' },
-      { component: CNavItem, name: 'اوردرات المطبخ', to: '/base/KitchenOrders' },
-      { component: CNavItem, name: 'اوردرات مكتملة', to: '/base/CompletedOrders' },
-      // { component: CNavItem, name: 'مرتجع اوردرات', to: '/base/OrderReturnsPage' },
-      // { component: CNavItem, name: 'تعديل الطلب', to: '/edit-order/:orderId' },
-      { component: CNavItem, name: 'ادارة الفواتير', to: '/base/BillManager' },
-      { component: CNavItem, name: 'ادارة الضرائب', to: '/base/TaxManager' },
-      { component: CNavItem, name: 'ETA Monitor', to: '/base/EtaMonitor' },
-    ],
-  },
-
-  // ── الخزينة والكاش ────────────────────────────────────────────────────────
-  {
-    component: CNavTitle,
-    name: 'الخزينة والكاش',
-  },
-  {
-    component: CNavGroup,
-    name: 'الخزينة والكاش',
-    icon: <CIcon icon={cilPuzzle} customClassName="nav-icon" />,
-    items: [
-            { component: CNavItem, name: 'تسجيل الأموال الواردة إلى الخزينة', to: '/base/CashRegisterReceiptManager' },
-
-      { component: CNavItem, name: 'تسجيل تسليم الاموال إلى الخزينة', to: '/base/CashRegisterDeliveryManager' },
-      { component: CNavItem, name: 'تسليمات الكاش', to: '/base/CashRegisterSummary' },
-    ],
-  },
-
-  // ── العروض ────────────────────────────────────────────────────────────────
-  {
-    component: CNavTitle,
-    name: 'العروض',
-  },
-  {
-    component: CNavGroup,
-    name: 'العروض',
-    icon: <CIcon icon={cilPuzzle} customClassName="nav-icon" />,
-    items: [
-      { component: CNavItem, name: 'مدير العروض', to: '/base/OfferManager' },
-      { component: CNavItem, name: 'العروض النشطة', to: '/base/ActiveOffersPage' },
-    ],
-  },
-
-  // ── الحجوزات ──────────────────────────────────────────────────────────────
-  {
-    component: CNavTitle,
-    name: 'الحجوزات',
-  },
-
-{
-    component: CNavGroup,
-    name: 'الايفنتات',
-    icon: <CIcon icon={cilPuzzle} customClassName="nav-icon" />,
-    items: [
-      { component: CNavItem, name: 'حجز ايفنت', to: '/base/EventManager' },
-    ],
-  },
-  {
-    component: CNavGroup,
-    name: 'الحجوزات',
-    icon: <CIcon icon={cilPuzzle} customClassName="nav-icon" />,
-    items: [
-      { component: CNavItem, name: 'حالات الحجوزات', to: '/base/ReservationsStatusesManager' },
-    ],
-  },
 
   // ── التقارير ──────────────────────────────────────────────────────────────
   {

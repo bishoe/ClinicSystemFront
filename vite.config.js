@@ -37,7 +37,11 @@ export default defineConfig(() => {
       '/api': {
         target: 'http://localhost:11787',
         changeOrigin: true,
-      }
+      },
+       '/attachments': {
+    target: 'http://localhost:11787',
+    changeOrigin: true,
+  }
     }
   }
 ,

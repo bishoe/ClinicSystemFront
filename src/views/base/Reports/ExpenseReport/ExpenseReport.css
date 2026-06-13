@@ -1,0 +1,53 @@
+/* ظلال خفيفة وناعمة للحاويات */
+.shadow-sm {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* لون فاتح مخصص للهيدر */
+.bg-light-blue {
+    background-color: #f8fafc !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+/* تحسينات الجدول */
+.custom-table thead th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+
+.custom-table tbody tr {
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-table tbody tr:hover {
+    background-color: #f8fafc !important;
+    transform: scale(1.002);
+}
+
+/* شريط التقدم */
+.shadow-inner {
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+/* تخصيص الـ Pagination ليتناسب مع النمط الفاتح */
+.custom-pagination .page-item.active .page-link {
+    background-color: var(--cui-primary, #321fdb);
+    border-color: var(--cui-primary, #321fdb);
+    color: #fff;
+    border-radius: 4px;
+}
+
+.custom-pagination .page-link {
+    color: #4f46e5;
+    border: 1px solid #e2e8f0;
+    margin: 0 2px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.custom-pagination .page-link:hover {
+    background-color: #f1f5f9;
+    color: #312e81;
+}
