@@ -2,6 +2,8 @@ import { useState, useMemo } from "react";
 import { useQuery, gql } from "@apollo/client";
 import React from "react";
 import { GET_ALL_BRANCHES } from "../branch/branchQueries";
+import PermissionGuard from "../Login/auth/PermissionGuard";
+import { Permissions } from "../Login/auth/permissions";
 
 const GET_DEBT = gql`
   query GetDebtReport($status: String, $branchId: Int, $fromDate: DateTime, $toDate: DateTime) {
@@ -153,6 +155,8 @@ const { data: branchesQueryData, loading: branchesLoading } = useQuery(GET_ALL_B
   function doReset()  { setStatus("all"); setBranchId(""); setFromDate(""); setToDate(""); setSearch(""); setSubmitted(false); setPage(1); setExpanded(null); }
 
   return (
+      <PermissionGuard permission={Permissions.DebtReports.View}>
+
     <>
       <style>{`
         .debt-page { background: #f4f6f9; min-height: 100vh; padding: 24px; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; direction: rtl; }
@@ -550,5 +554,6 @@ const { data: branchesQueryData, loading: branchesLoading } = useQuery(GET_ALL_B
         )}
       </div>
     </>
+    </PermissionGuard>
   );
 }

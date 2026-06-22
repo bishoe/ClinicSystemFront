@@ -215,3 +215,4 @@ const NewPatientsReport: React.FC = () => {
 };
 
 export default NewPatientsReport;
+NewPatientsReport dddddddd

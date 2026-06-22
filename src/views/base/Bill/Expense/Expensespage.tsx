@@ -4,8 +4,15 @@ import { useQuery, useMutation } from "@apollo/client";
 import "./ExpensesPage.css";
 import { CATEGORY_META, CreateExpenseInput, CreateExpenseTypeInput, ExpenseDto, ExpenseSummaryDto, ExpenseType } from "./Expense";
  import { CREATE_EXPENSE, CREATE_EXPENSE_TYPE,   DELETE_EXPENSE,   DELETE_EXPENSE_TYPE,   GET_EXPENSE_SUMMARY,   GET_EXPENSE_TYPES,   GET_EXPENSES,   UPDATE_EXPENSE,   UPDATE_EXPENSE_TYPE } from "./Expenseoperations";
- 
+
+import { getUserBranchId, isAdminUser } from "..//../../base/Login/utils/utils"; // عدّل المسار
+ import { GET_ALL_BRANCHES } from "../../branch/branchQueries"; // عدّل المسار حسب مكان ملفك
+
+interface Branch { branchID: number; branchName: string; }
+interface BranchesData { allBranchesList: Branch[]; }
+
 const CURRENT_USER_ID = 1;
+
 const fmt = (n: number) =>
   n.toLocaleString("ar-EG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const today = () => new Date().toISOString().slice(0, 10);
@@ -24,6 +31,7 @@ const Toast: React.FC<ToastProps> = ({ msg, type, onClose }) => (
     <button className="exp-toast__close" onClick={onClose}><i className="fas fa-times" /></button>
   </div>
 );
+ 
 
 // ── Summary Cards ─────────────────────────────────────────────────
 const SummaryCards: React.FC<{ summary?: ExpenseSummaryDto; loading: boolean }> = ({ summary, loading }) => {
@@ -71,14 +79,29 @@ interface ExpenseFormProps {
   onSaved: () => void;
   showToast: (msg: string, type: "success" | "error") => void;
 }
+// const ExpenseFormModal: React.FC<ExpenseFormProps> = ({ expense, expenseTypes, onClose, onSaved, showToast }) => {
+//   const isEdit = !!expense;
+//   const [form, setForm] = useState<CreateExpenseInput>({
+//     expenseTypeID: expense?.expenseTypeID ?? 0,
+//     amount: expense?.amount ?? 0,
+//     expenseDate: expense?.expenseDate?.slice(0, 10) ?? today(),
+//     notes: expense?.notes ?? "",
+//     branchID: expense?.branchID,
+//     employeeID: expense?.employeeID,
+//     receiptPath: expense?.receiptPath ?? "",
+//   });
 const ExpenseFormModal: React.FC<ExpenseFormProps> = ({ expense, expenseTypes, onClose, onSaved, showToast }) => {
   const isEdit = !!expense;
+  const userBranchId = getUserBranchId();
+  const isAdmin = isAdminUser();
+  const { data: branchesData } = useQuery<BranchesData>(GET_ALL_BRANCHES, { skip: !isAdmin });
+
   const [form, setForm] = useState<CreateExpenseInput>({
     expenseTypeID: expense?.expenseTypeID ?? 0,
     amount: expense?.amount ?? 0,
     expenseDate: expense?.expenseDate?.slice(0, 10) ?? today(),
     notes: expense?.notes ?? "",
-    branchID: expense?.branchID,
+    branchID: expense?.branchID ?? (isAdmin ? undefined : userBranchId),
     employeeID: expense?.employeeID,
     receiptPath: expense?.receiptPath ?? "",
   });
@@ -87,11 +110,12 @@ const ExpenseFormModal: React.FC<ExpenseFormProps> = ({ expense, expenseTypes, o
   const [updateExpense, { loading: updating }] = useMutation(UPDATE_EXPENSE);
   const loading = creating || updating;
 
-  const validate = () => {
+const validate = () => {
     const e: Record<string, string> = {};
     if (!form.expenseTypeID) e.expenseTypeID = "اختر نوع المصروف";
     if (!form.amount || form.amount <= 0) e.amount = "أدخل مبلغ أكبر من صفر";
     if (!form.expenseDate) e.expenseDate = "اختر التاريخ";
+    if (isAdmin && !form.branchID) e.branchID = "اختر الفرع";
     setErrors(e);
     return !Object.keys(e).length;
   };
@@ -148,7 +172,7 @@ const handleSubmit = async () => {
             </div>
 
             <div className="col-12 col-md-6">
-              <label className="exp-label">المبلغ (ج.م) <span className="text-danger">*</span></label>
+              {/* <label className="exp-label">المبلغ (ج.م) <span className="text-danger">*</span></label>
               <div className="exp-input-group">
                 <span className="exp-input-icon"><i className="fas fa-egyptian-pound" /></span>
                 <input type="number" min={0} step={0.01}
@@ -159,7 +183,43 @@ const handleSubmit = async () => {
             </div>
 
             <div className="col-12 col-md-6">
+ <label className="exp-label">التاريخ <span className="text-danger">*</span></label> */}
+<div className="col-12 col-md-6">
+              <label className="exp-label">المبلغ (ج.م) <span className="text-danger">*</span></label>
+              <div className="exp-input-group">
+                <span className="exp-input-icon"><i className="fas fa-egyptian-pound" /></span>
+                <input type="number" min={0} step={0.01}
+                  className={`exp-input ${errors.amount ? "is-invalid" : ""}`}
+                  value={form.amount} onChange={e => set("amount", +e.target.value)} />
+              </div>
+              {errors.amount && <div className="exp-err">{errors.amount}</div>}
+            </div>
+
+            {isAdmin && (
+              <div className="col-12 col-md-6">
+                <label className="exp-label">الفرع <span className="text-danger">*</span></label>
+                <select className={`exp-select ${errors.branchID ? "is-invalid" : ""}`}
+                  value={form.branchID ?? ""}
+                  onChange={e => set("branchID", e.target.value ? +e.target.value : undefined)}>
+                  <option value="">— اختر الفرع —</option>
+                  {branchesData?.allBranchesList.map(b => (
+                    <option key={b.branchID} value={b.branchID}>{b.branchName}</option>
+                  ))}
+                </select>
+                {errors.branchID && <div className="exp-err">{errors.branchID}</div>}
+              </div>
+            )}
+
+            <div className="col-12 col-md-6">
               <label className="exp-label">التاريخ <span className="text-danger">*</span></label>
+              <div className="exp-input-group">
+                <span className="exp-input-icon"><i className="fas fa-calendar-days" /></span>
+                <input type="date" className={`exp-input ${errors.expenseDate ? "is-invalid" : ""}`}
+                  value={form.expenseDate} onChange={e => set("expenseDate", e.target.value)} />
+              </div>
+              {errors.expenseDate && <div className="exp-err">{errors.expenseDate}</div>}
+            </div>
+
               <div className="exp-input-group">
                 <span className="exp-input-icon"><i className="fas fa-calendar-days" /></span>
                 <input type="date" className={`exp-input ${errors.expenseDate ? "is-invalid" : ""}`}

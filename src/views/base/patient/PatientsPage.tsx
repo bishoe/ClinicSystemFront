@@ -12,6 +12,8 @@ import {
 import { GET_PATIENTS, DELETE_PATIENT, TOGGLE_PATIENT_STATUS } from "./patientOperations";
 import { PatientForm } from "./PatientForm";
 import { GET_ALL_BRANCHES } from "../branch/branchQueries";
+import { Permissions } from "../Login/auth/permissions";
+import PermissionGuard from "../Login/auth/PermissionGuard";
 
 // ── Types ─────────────────────────────────────────────────────
 type ModalState =
@@ -125,15 +127,13 @@ const pagination = { totalPages: 1, totalCount: patients.length };
             {pagination ? `${pagination.totalCount} مريض مسجل` : ""}
           </small>
         </div>
-        {hasPermission("Patients.Create") && (
-          <button
-            className="btn btn-primary"
-            onClick={() => setModal({ type: "create" })}
-          >
-            <i className="fas fa-user-plus me-2" />
-            إضافة مريض
-          </button>
-        )}
+     <PermissionGuard permission={Permissions.Patients.Create}>
+  <button className="btn btn-primary" onClick={() => setModal({ type: "create" })}>
+    <i className="fas fa-user-plus me-2" />
+    إضافة مريض
+  </button>
+</PermissionGuard>
+
       </div>
 
       {/* ══ Filters Card ══════════════════════════════════════ */}
@@ -382,38 +382,32 @@ const pagination = { totalPages: 1, totalCount: patients.length };
                           >
                             <i className="fas fa-eye" />
                           </button>
-                          {/* Edit */}
-                          {hasPermission("Patients.Update") && (
-                            <button
-                              className="btn btn-outline-primary"
-                              title="تعديل"
-                              onClick={() => setModal({ type: "edit", patient: p as unknown as PatientDto })}
-                            >
-                              <i className="fas fa-edit" />
-                            </button>
-                          )}
-                          {/* Toggle */}
-                          {hasPermission("Patients.Update") && (
-                            <button
-                              className={`btn btn-outline-${p.isActive ? "warning" : "success"}`}
-                              title={p.isActive ? "تعطيل" : "تفعيل"}
-                              onClick={() => handleToggle(p.patientID)}
-                            >
-                              <i className={`fas fa-${p.isActive ? "ban" : "check"}`} />
-                            </button>
-                          )}
-                          {/* Delete */}
-                          {hasPermission("Patients.Delete") && (
-                            <button
-                              className="btn btn-outline-danger"
-                              title="حذف"
-                              onClick={() =>
-                                setModal({ type: "confirmDelete", patientId: p.patientID, patientName: p.fullName })
-                              }
-                            >
-                              <i className="fas fa-trash" />
-                            </button>
-                          )}
+                     <PermissionGuard permission={Permissions.Patients.Update}>
+  <button className="btn btn-outline-primary" title="تعديل" onClick={() => setModal({ type: "edit", patient: p as unknown as PatientDto })}>
+    <i className="fas fa-edit" />
+  </button>
+</PermissionGuard>
+
+<PermissionGuard permission={Permissions.Patients.Update}>
+  <button
+    className={`btn btn-outline-${p.isActive ? "warning" : "success"}`}
+    title={p.isActive ? "تعطيل" : "تفعيل"}
+    onClick={() => handleToggle(p.patientID)}
+  >
+    <i className={`fas fa-${p.isActive ? "ban" : "check"}`} />
+  </button>
+</PermissionGuard>
+
+                      <PermissionGuard permission={Permissions.Patients.Delete}>
+  <button
+    className="btn btn-outline-danger"
+    title="حذف"
+    onClick={() => setModal({ type: "confirmDelete", patientId: p.patientID, patientName: p.fullName })}
+  >
+    <i className="fas fa-trash" />
+  </button>
+</PermissionGuard>
+
                         </div>
                       </td>
                     </tr>
@@ -526,14 +520,17 @@ const pagination = { totalPages: 1, totalCount: patients.length };
             <p className="fw-bold text-danger mb-3">{modal.patientName}</p>
             <p className="text-muted small mb-4">سيتم الحذف بشكل مؤقت ويمكن استرجاعه لاحقاً</p>
             <div className="d-flex gap-2 justify-content-center">
-              <button
-                className="btn btn-danger px-4"
-                disabled={deleting}
-                onClick={() => handleDelete(modal.patientId)}
-              >
-                {deleting ? <span className="spinner-border spinner-border-sm me-1" /> : <i className="fas fa-trash me-2" />}
-                تأكيد الحذف
-              </button>
+             <PermissionGuard permission={Permissions.Patients.Delete}>
+  <button
+    className="btn btn-danger px-4"
+    disabled={deleting}
+    onClick={() => handleDelete(modal.patientId)}
+  >
+    {deleting ? <span className="spinner-border spinner-border-sm me-1" /> : <i className="fas fa-trash me-2" />}
+    تأكيد الحذف
+  </button>
+</PermissionGuard>
+
               <button className="btn btn-outline-secondary px-4" onClick={() => setModal({ type: "none" })}>
                 إلغاء
               </button>

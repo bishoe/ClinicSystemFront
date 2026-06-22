@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@apollo/client";
 import { GET_SHIFT_SETTINGS, UPDATE_SHIFT_SETTINGS } from "./shiftSettingsQueries";
+import PermissionGuard from "../Login/auth/PermissionGuard";
+import { Permissions } from "../Login/auth/permissions";
 
 interface ShiftSettings {
   shiftDurationHours: number;
@@ -288,7 +290,7 @@ updateSettings({ variables: { input: cleanForm } });  };
               <div className="settings-card__body">
 
                 {/* مدة الشيفت */}
-                <div className="setting-number">
+                {/* <div className="setting-number">
                   <div className="setting-number__info">
                     <div className="setting-row__label">مدة الشيفت</div>
                     <div className="setting-row__desc">عدد الساعات قبل إنهاء الشيفت تلقائياً</div>
@@ -305,8 +307,25 @@ updateSettings({ variables: { input: cleanForm } });  };
   +
 </button>
                   </div>
-                </div>
-
+                </div> */}
+<div className="setting-number">
+  <div className="setting-number__info">
+    <div className="setting-row__label">مدة الشيفت</div>
+    <div className="setting-row__desc">عدد الساعات قبل إنهاء الشيفت تلقائياً</div>
+  </div>
+  <div className="setting-number__controls">
+    <button className="setting-number__btn"
+      onClick={() => setForm(f => ({ ...f, shiftDurationHours: Math.max(1, f.shiftDurationHours - 1) }))}>
+      −
+    </button>
+    <span className="setting-number__val">{form.shiftDurationHours}</span>
+    <span className="setting-number__unit">ساعة</span>
+    <button className="setting-number__btn"
+      onClick={() => setForm(f => ({ ...f, shiftDurationHours: Math.min(24, f.shiftDurationHours + 1) }))}>
+      +
+    </button>
+  </div>
+</div>
                 {/* وقت التحذير */}
                 <div className="setting-number">
                   <div className="setting-number__info">
@@ -402,12 +421,20 @@ updateSettings({ variables: { input: cleanForm } });  };
 
             {/* ─── Save Bar ─────────────────────────────────────────────── */}
             <div className="save-bar">
-              <button className="btn-save" onClick={handleSave} disabled={saving}>
+              {/* <button className="btn-save" onClick={handleSave} disabled={saving}>
                 {saving
                   ? <><span className="spinner-border spinner-border-sm me-2"></span>جارٍ الحفظ...</>
                   : <><i className="fas fa-save me-2"></i>حفظ الإعدادات</>
                 }
-              </button>
+              </button> */}
+              <PermissionGuard permission={Permissions.ShiftSettings.Update}>
+  <button className="btn-save" onClick={handleSave} disabled={saving}>
+    {saving
+      ? <><span className="spinner-border spinner-border-sm me-2"></span>جارٍ الحفظ...</>
+      : <><i className="fas fa-save me-2"></i>حفظ الإعدادات</>
+    }
+  </button>
+</PermissionGuard>
               {saved && (
                 <div className="saved-badge">
                   <i className="fas fa-check-circle"></i>

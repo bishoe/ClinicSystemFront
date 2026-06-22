@@ -10,6 +10,8 @@ import {
 import AppointmentModal from "./AppointmentModal";
 import AppointmentFilters from "./AppointmentFilters";
 import { useNavigate } from "react-router-dom";
+import PermissionGuard from "../Login/auth/PermissionGuard";
+import { Permissions } from "../Login/auth/permissions";
 
 const STATUS_BADGES: Record<string, string> = {
   Scheduled: "bg-primary",
@@ -105,10 +107,16 @@ const openVisit = (a: any) => {
           <p className="text-muted small mb-0">
             إجمالي المواعيد: <strong className="text-primary">{total}</strong>
           </p>
-        </div>
-        <button className="btn btn-primary btn-new" onClick={handleNew}>
+        </div> 
+          <PermissionGuard permission={Permissions.Appointments.Create}>
+        
+                                  <button className="btn btn-primary btn-new" onClick={handleNew}>
           <i className="fas fa-plus me-2"></i> موعد جديد
         </button>
+                                  </PermissionGuard>
+        {/* <button className="btn btn-primary btn-new" onClick={handleNew}>
+          <i className="fas fa-plus me-2"></i> موعد جديد
+        </button> */}
       </div>
 
       <AppointmentFilters filter={filter} onChange={(f: any) => setFilter({ ...f, page: 1 })} />
@@ -250,13 +258,15 @@ const openVisit = (a: any) => {
                             <i className="fas fa-trash"></i>
                           </button>
                           {a.status === "In Progress" && (
-                            <button
-                              className="btn btn-outline-success"
-                              title="تسجيل تفاصيل الزيارة"
-                              onClick={() => openVisit(a)}
-                            >
-                              <i className="fas fa-notes-medical"></i>
-                            </button>
+                          <PermissionGuard permission={Permissions.Appointments.Create}>
+  <button
+    className="btn btn-outline-success"
+    title="تسجيل تفاصيل الزيارة"
+    onClick={() => openVisit(a)}
+  >
+    <i className="fas fa-notes-medical"></i>
+  </button>
+</PermissionGuard>
                           )}
                         </div>
                       </td>

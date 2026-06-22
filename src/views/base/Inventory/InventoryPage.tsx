@@ -28,6 +28,8 @@ import {
 import { AdjustQuantityInput, CreateInventoryItemInput, InventoryItemDto, UpdateInventoryItemInput } from './Inventory.types';
 import { useActiveSuppliers } from '../Suppliers/useSuppliers';
 import { useInventoryItems, useInventoryMutations } from './useInventory';
+import PermissionGuard from '../Login/auth/PermissionGuard';
+import { Permissions } from '../Login/auth/permissions';
 
  
 // ════════════════════════════════════════════════════════════════
@@ -221,14 +223,17 @@ const InventoryPage: React.FC = () => {
             إجمالي {totalCount} صنف
           </p>
         </div>
-        <CButton
-          color="primary"
-          className="inv-btn-add d-flex align-items-center gap-2"
-          onClick={() => setShowCreateModal(true)}
-        >
-          <CIcon icon={cilPlus} />
-          إضافة صنف جديد
-        </CButton>
+     <PermissionGuard permission={Permissions.Inventory.Create}>
+  <CButton
+    color="primary"
+    className="inv-btn-add d-flex align-items-center gap-2"
+    onClick={() => setShowCreateModal(true)}
+  >
+    <CIcon icon={cilPlus} />
+    إضافة صنف جديد
+  </CButton>
+</PermissionGuard>
+
       </div>
 
       {/* ── Filters Card ──────────────────────────────────── */}
@@ -421,35 +426,43 @@ items.map((item: InventoryItemDto, idx: number) => (                    <CTableR
                       </CTableDataCell>
 
                       <CTableDataCell className="text-center">
-                        <div className="d-flex justify-content-center gap-1">
-                          <CButton
-                            color="info"
-                            variant="ghost"
-                            size="sm"
-                            title="تعديل الكمية"
-                            onClick={() => openAdjust(item)}
-                          >
-                            <CIcon icon={item.quantity >= 0 ? cilArrowTop : cilArrowBottom} />
-                          </CButton>
-                          <CButton
-                            color="warning"
-                            variant="ghost"
-                            size="sm"
-                            title="تعديل"
-                            onClick={() => openEdit(item)}
-                          >
-                            <CIcon icon={cilPencil} />
-                          </CButton>
-                          <CButton
-                            color="danger"
-                            variant="ghost"
-                            size="sm"
-                            title="حذف"
-                            onClick={() => openDelete(item)}
-                          >
-                            <CIcon icon={cilTrash} />
-                          </CButton>
-                        </div>
+                       
+// إلى
+<div className="d-flex justify-content-center gap-1">
+  <PermissionGuard permission={Permissions.Inventory.Create}>
+    <CButton
+      color="info"
+      variant="ghost"
+      size="sm"
+      title="تعديل الكمية"
+      onClick={() => openAdjust(item)}
+    >
+      <CIcon icon={item.quantity >= 0 ? cilArrowTop : cilArrowBottom} />
+    </CButton>
+  </PermissionGuard>
+  <PermissionGuard permission={Permissions.Inventory.Update}>
+    <CButton
+      color="warning"
+      variant="ghost"
+      size="sm"
+      title="تعديل"
+      onClick={() => openEdit(item)}
+    >
+      <CIcon icon={cilPencil} />
+    </CButton>
+  </PermissionGuard>
+  <PermissionGuard permission={Permissions.Inventory.Delete}>
+    <CButton
+      color="danger"
+      variant="ghost"
+      size="sm"
+      title="حذف"
+      onClick={() => openDelete(item)}
+    >
+      <CIcon icon={cilTrash} />
+    </CButton>
+  </PermissionGuard>
+</div>
                       </CTableDataCell>
                     </CTableRow>
                   ))
@@ -785,10 +798,13 @@ items.map((item: InventoryItemDto, idx: number) => (                    <CTableR
         </CModalBody>
         <CModalFooter>
           <CButton color="light" onClick={() => setShowDeleteModal(false)}>إلغاء</CButton>
-          <CButton color="danger" onClick={handleDelete} disabled={deleting}>
-            {deleting ? <CSpinner size="sm" className="me-2" /> : <CIcon icon={cilTrash} className="me-2" />}
-            نعم، احذف
-          </CButton>
+         <PermissionGuard permission={Permissions.Inventory.Delete}>
+  <CButton color="danger" onClick={handleDelete} disabled={deleting}>
+    {deleting ? <CSpinner size="sm" className="me-2" /> : <CIcon icon={cilTrash} className="me-2" />}
+    نعم، احذف
+  </CButton>
+</PermissionGuard>
+
         </CModalFooter>
       </CModal>
     </div>

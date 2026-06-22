@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { AppointmentType, CreateAppointmentTypeInput } from "./appointmentType.types";
 import { useAppointmentTypes, useCreateAppointmentType, useDeleteAppointmentType, useSearchAppointmentTypes, useToggleAppointmentTypeActive, useUpdateAppointmentType } from "./useAppointmentTypes";
+import { Permissions } from "../Login/auth/permissions";
+import PermissionGuard from "../Login/auth/PermissionGuard";
  
 
 const CURRENT_USER_ID = 1; // استبدله بـ auth context
@@ -112,13 +114,27 @@ const AppointmentTypeRow: React.FC<RowProps> = ({ item, onEdit, onDelete, onTogg
       </span>
     </td>
     <td style={S.td}>
-      <div style={S.actions}>
+      {/* <div style={S.actions}>
         <button style={S.btnEdit}   onClick={() => onEdit(item)}   title="تعديل">✏️</button>
         <button style={S.btnToggle} onClick={() => onToggle(item)} title={item.isActive ? "إيقاف" : "تفعيل"}>
           {item.isActive ? "🔴" : "🟢"}
         </button>
         <button style={S.btnDelete} onClick={() => onDelete(item)} title="حذف">🗑️</button>
-      </div>
+      </div> */}
+      <div style={S.actions}>
+  <PermissionGuard permission={Permissions.AppointmentTypes.Update}>
+    <button style={S.btnEdit} onClick={() => onEdit(item)} title="تعديل">✏️</button>
+  </PermissionGuard>
+  <PermissionGuard permission={Permissions.AppointmentTypes.Update}>
+    <button style={S.btnToggle} onClick={() => onToggle(item)} title={item.isActive ? "إيقاف" : "تفعيل"}>
+      {item.isActive ? "🔴" : "🟢"}
+    </button>
+  </PermissionGuard>
+  <PermissionGuard permission={Permissions.AppointmentTypes.Delete}>
+    <button style={S.btnDelete} onClick={() => onDelete(item)} title="حذف">🗑️</button>
+  </PermissionGuard>
+</div>
+
     </td>
   </tr>
 );
@@ -204,9 +220,12 @@ const AppointmentTypesPage: React.FC = () => {
           <h1 style={S.title}>📋 أنواع المواعيد</h1>
           <p style={S.subtitle}>إدارة أنواع مواعيد العيادة والمدد الافتراضية</p>
         </div>
-        <button style={S.btnPrimary} onClick={() => { setEditTarget(undefined); setShowForm(true); }}>
-          ➕ إضافة نوع
-        </button>
+      <PermissionGuard permission={Permissions.AppointmentTypes.Create}>
+  <button style={S.btnPrimary} onClick={() => { setEditTarget(undefined); setShowForm(true); }}>
+    ➕ إضافة نوع
+  </button>
+</PermissionGuard>
+
       </div>
 
       {/* Stats */}

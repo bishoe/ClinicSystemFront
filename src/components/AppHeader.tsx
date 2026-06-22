@@ -43,14 +43,7 @@ const AppHeader: React.FC = () => {
     return match ? decodeURIComponent(match[2]) : null;
   }
 
-  // const token = getCookie("access_token") || localStorage.getItem("token");
-  // const cleanToken = token?.startsWith("Bearer ") ? token.replace("Bearer ", "") : token;
-  // const decodedToken = cleanToken ? parseJwt(cleanToken) : null;
-  // const userId = decodedToken?.userId ? parseInt(decodedToken.userId) : null;
-  // const currentUser = data?.allUsers?.find((u: any) => u.userID === userId);
-   // ✅ دالة تسجيل الخروج
  
-     // ✅ دالة تسجيل الخروج
   
  const headerRef = useRef<HTMLDivElement | null>(null)
   const { colorMode, setColorMode } = useColorModes('coreui-free-react-admin-template-theme')
@@ -86,37 +79,10 @@ const AppHeader: React.FC = () => {
       الرئيسيه
     </CNavLink>
   </CNavItem>
-{/*   
- <CNavItem className="d-flex align-items-center px-2 gap-1">
-  <CIcon icon={cilUser} className="text-primary" size="lg" />
-  <span className="fw-semibold" style={{ fontSize: '0.85rem' }}>
-    {currentUser?.username || '---'}
-  </span>
-</CNavItem> */}
-{/* 
-<CNavItem className="d-flex align-items-center px-2 gap-1">
-  <CIcon icon={cilHome} className="text-success" size="lg" />
-  <span className="text-body-secondary" style={{ fontSize: '0.85rem' }}>
-    {currentUser?.branchName || '---'}
-  </span>
-</CNavItem> */}
+ 
 </CHeaderNav>
         <CHeaderNav className="ms-auto">
-          {/* <CNavItem>
-            <CNavLink href="#">
-              <CIcon icon={cilBell} size="lg" />
-            </CNavLink>
-          </CNavItem> */}
-          {/* <CNavItem>
-            <CNavLink href="#">
-              <CIcon icon={cilList} size="lg" />
-            </CNavLink>
-          </CNavItem> */}
-          {/* <CNavItem>
-            <CNavLink href="#">
-              <CIcon icon={cilEnvelopeOpen} size="lg" />
-            </CNavLink>
-          </CNavItem> */}
+ 
         </CHeaderNav>
         <CHeaderNav>
           <li className="nav-item py-1">

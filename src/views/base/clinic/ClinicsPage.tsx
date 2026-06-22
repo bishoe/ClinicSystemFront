@@ -1,6 +1,8 @@
 import React, { useState, useCallback, useEffect } from "react";
 import { Clinic, CreateClinicInput, UpdateClinicInput } from "./clinic.types";
 import { useClinics, useCreateClinic, useDeleteClinic, useSearchClinics, useToggleClinicActive, useUpdateClinic } from "./useClinics";
+import PermissionGuard from "../Login/auth/PermissionGuard";
+import { Permissions } from "../Login/auth/permissions";
  
  
 // ─── Constants ─────────────────────────────────────────────────────────────────
@@ -86,6 +88,30 @@ interface ClinicRowProps {
   onToggle: (c: Clinic) => void;
 }
 
+// const ClinicRow: React.FC<ClinicRowProps> = ({ clinic, onEdit, onDelete, onToggle }) => (
+//   <tr style={styles.tr}>
+//     <td style={styles.td}>{clinic.clinicID}</td>
+//     <td style={{ ...styles.td, fontWeight: 600 }}>{clinic.clinicName}</td>
+//     <td style={styles.td}>{clinic.address || "—"}</td>
+//     <td style={styles.td}>{clinic.phoneNumber || "—"}</td>
+//     <td style={styles.td}>
+//       <span style={clinic.isActive ? styles.badgeActive : styles.badgeInactive}>
+//         {clinic.isActive ? "✅ نشط" : "⛔ غير نشط"}
+//       </span>
+//     </td>
+//     <td style={styles.td}>
+//       <div style={styles.actions}>
+//         <button style={styles.btnEdit}    onClick={() => onEdit(clinic)}>✏️</button>
+//         <button style={styles.btnToggle}  onClick={() => onToggle(clinic)}>
+//           {clinic.isActive ? "🔴" : "🟢"}
+//         </button>
+//         <button style={styles.btnDelete}  onClick={() => onDelete(clinic)}>🗑️</button>
+//       </div>
+//     </td>
+//   </tr>
+// );
+
+// ─── ClinicsPage ────────────────────────────────────────────────────────────────
 const ClinicRow: React.FC<ClinicRowProps> = ({ clinic, onEdit, onDelete, onToggle }) => (
   <tr style={styles.tr}>
     <td style={styles.td}>{clinic.clinicID}</td>
@@ -99,17 +125,21 @@ const ClinicRow: React.FC<ClinicRowProps> = ({ clinic, onEdit, onDelete, onToggl
     </td>
     <td style={styles.td}>
       <div style={styles.actions}>
-        <button style={styles.btnEdit}    onClick={() => onEdit(clinic)}>✏️</button>
-        <button style={styles.btnToggle}  onClick={() => onToggle(clinic)}>
-          {clinic.isActive ? "🔴" : "🟢"}
-        </button>
-        <button style={styles.btnDelete}  onClick={() => onDelete(clinic)}>🗑️</button>
+        <PermissionGuard permission={Permissions.Clinics.Update}>
+          <button style={styles.btnEdit} onClick={() => onEdit(clinic)}>✏️</button>
+        </PermissionGuard>
+        <PermissionGuard permission={Permissions.Clinics.Update}>
+          <button style={styles.btnToggle} onClick={() => onToggle(clinic)}>
+            {clinic.isActive ? "🔴" : "🟢"}
+          </button>
+        </PermissionGuard>
+        <PermissionGuard permission={Permissions.Clinics.Delete}>
+          <button style={styles.btnDelete} onClick={() => onDelete(clinic)}>🗑️</button>
+        </PermissionGuard>
       </div>
     </td>
   </tr>
 );
-
-// ─── ClinicsPage ────────────────────────────────────────────────────────────────
 const ClinicsPage: React.FC = () => {
   const { clinics, loading, error, refetch } = useClinics();
   const { createClinic, loading: creating }  = useCreateClinic();
@@ -180,9 +210,11 @@ const ClinicsPage: React.FC = () => {
       {/* Header */}
       <div style={styles.header}>
         <h1 style={styles.title}>🏥 إدارة العيادات</h1>
-        <button style={styles.btnPrimary} onClick={() => { setEditTarget(undefined); setShowForm(true); }}>
-          ➕ إضافة عيادة
-        </button>
+      <PermissionGuard permission={Permissions.Clinics.Create}>
+  <button style={styles.btnPrimary} onClick={() => { setEditTarget(undefined); setShowForm(true); }}>
+    ➕ إضافة عيادة
+  </button>
+</PermissionGuard>
       </div>
 
       {/* Search */}

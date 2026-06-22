@@ -8,15 +8,20 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWallet, faChartPie, faCalendarAlt, faSpinner } from '@fortawesome/free-solid-svg-icons';
  import './ExpenseReport.css';
+//import { GET_ALL_BRANCHES } from 'views/base/branch/branchQueries';
+
+import { GET_ALL_BRANCHES } from '../../branch/branchQueries';
 export const GET_EXPENSE_REPORT = gql`
-  query GetExpenseReport($startDate: DateTime!, $endDate: DateTime!, $branchId: Int, $categoryId: Int) {
-    getExpenseReport(startDate: $startDate, endDate: $endDate, branchId: $branchId, categoryId: $categoryId) {
+  query expenseReport($startDate: DateTime!, $endDate: DateTime!, $branchId: Int, $categoryId: Int) {
+    expenseReport(startDate: $startDate, endDate: $endDate, branchId: $branchId, categoryId: $categoryId) {
       categoryName
       totalExpense
       percentageOfRevenue
     }
   }
 `;
+
+
 // 1. تعريف واجهة البيانات (Interface) لحل أخطاء الـ Type الخاص بـ item
 interface ExpenseReportItem {
   categoryName: string;
@@ -25,27 +30,38 @@ interface ExpenseReportItem {
 }
 
 interface ExpenseReportData {
-  getExpenseReport: ExpenseReportItem[];
+  expenseReport: ExpenseReportItem[];
+}
+interface Branch {
+  branchID: number;
+  branchName: string;
+}
+
+interface BranchesData {
+  allBranchesList: Branch[];
 }
 
 const ExpenseReport: React.FC = () => {
   // حالات الفلترة (افتراضياً تختار الشهر الحالي)
   const [startDate, setStartDate] = useState<string>(new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().split('T')[0]);
   const [endDate, setEndDate] = useState<string>(new Date().toISOString().split('T')[0]);
-  
+  const [branchId, setBranchId] = useState<number | null>(null);
+
+const { data: branchesData } = useQuery<BranchesData>(GET_ALL_BRANCHES);
+
   // حالة الصفحات (Pagination)
   const [currentPage, setCurrentPage] = useState<number>(1);
   const itemsPerPage = 5; // عدد العناصر في كل صفحة
 
   // جلب البيانات من GraphQL مع تحديد الـ Types لمنع الـ compiler من الاعتراض
-  const { data, loading, error, refetch } = useQuery<ExpenseReportData>(GET_EXPENSE_REPORT, {
-    variables: { 
-      startDate: `${startDate}T00:00:00`, 
-      endDate: `${endDate}T23:59:59`,
-      branchId: null, 
-      categoryId: null 
-    }
-  });
+const { data, loading, error, refetch } = useQuery<ExpenseReportData>(GET_EXPENSE_REPORT, {
+  variables: { 
+    startDate: startDate ? new Date(startDate).toISOString() : null,
+    endDate: endDate ? new Date(endDate).toISOString() : null,
+    branchId: branchId, 
+    categoryId: null 
+  }
+});
 
   // حل خطأ Parameter 'e' implicitly has an 'any' type
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
@@ -55,7 +71,7 @@ const ExpenseReport: React.FC = () => {
   };
 
   // حسابات الـ Pagination للبيانات القادمة
-  const reportData = data?.getExpenseReport || [];
+  const reportData = data?.expenseReport || [];
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = reportData.slice(indexOfFirstItem, indexOfLastItem);
@@ -67,7 +83,7 @@ const ExpenseReport: React.FC = () => {
       <CCol xs={12} className="mb-4">
         <CCard className="border-0 shadow-sm bg-white">
           <CCardBody className="p-4">
-            <form onSubmit={handleSearch} className="row g-3 align-items-end">
+            {/* <form onSubmit={handleSearch} className="row g-3 align-items-end">
               <div className="col-md-4">
                 <label className="form-label text-muted small fw-bold">من تاريخ</label>
                 <div className="input-group">
@@ -91,7 +107,49 @@ const ExpenseReport: React.FC = () => {
                   تحديث التقرير
                 </CButton>
               </div>
-            </form>
+            </form> */}
+            <form onSubmit={handleSearch} className="row g-3 align-items-end">
+  <div className="col-md-4">
+    <label className="form-label text-muted small fw-bold">من تاريخ</label>
+    <div className="input-group">
+      <span className="input-group-text bg-light border-end-0">
+        <FontAwesomeIcon icon={faCalendarAlt} className="text-secondary" />
+      </span>
+      <CFormInput type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="border-start-0 bg-light" />
+    </div>
+  </div>
+  <div className="col-md-4">
+    <label className="form-label text-muted small fw-bold">إلى تاريخ</label>
+    <div className="input-group">
+      <span className="input-group-text bg-light border-end-0">
+        <FontAwesomeIcon icon={faCalendarAlt} className="text-secondary" />
+      </span>
+      <CFormInput type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className="border-start-0 bg-light" />
+    </div>
+  </div>
+
+  {/* ⬇️ هنا بالظبط، الكولوم الجديد بتاع الفرع، تحت الـ "إلى تاريخ" وقبل زرار التحديث */}
+  <div className="col-md-3">
+    <label className="form-label text-muted small fw-bold">الفرع</label>
+    <select 
+      className="form-select bg-light" 
+      value={branchId ?? ''} 
+      onChange={(e) => setBranchId(e.target.value ? Number(e.target.value) : null)}
+    >
+      <option value="">كل الفروع</option>
+      {branchesData?.allBranchesList.map((b) => (
+        <option key={b.branchID} value={b.branchID}>{b.branchName}</option>
+      ))}
+    </select>
+  </div>
+
+  {/* ⬇️ زرار التحديث، اتغير من col-md-4 لـ col-md-1 (أو سيبه md-4 ومستوي هيلف خط تاني، مش مشكلة) */}
+  <div className="col-md-1">
+    <CButton type="submit" color="primary" className="w-100 fw-bold shadow-sm" style={{ height: '38px' }}>
+      تحديث
+    </CButton>
+  </div>
+</form>
           </CCardBody>
         </CCard>
       </CCol>

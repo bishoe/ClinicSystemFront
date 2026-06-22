@@ -2,6 +2,8 @@ import { useState, useCallback } from "react";
 import { useQuery, useMutation } from "@apollo/client";
 import React from "react";
 import { CREATE_DOCTOR, DELETE_DOCTOR, GET_DOCTOR_BY_ID, GET_DOCTORS, GET_EMPLOYEES_DROPDOWN, GET_SPECIALIZATIONS_DROPDOWN, TOGGLE_DOCTOR_STATUS, UPDATE_DOCTOR } from "./doctorOperations";
+import PermissionGuard from "../Login/auth/PermissionGuard";
+import { Permissions } from "../Login/auth/permissions";
 
 
 
@@ -229,9 +231,11 @@ const doctors = data?.doctors;
           <h1 style={styles.title}>إدارة الأطباء</h1>
           <p style={styles.subtitle}>{doctors?.totalCount ?? 0} طبيب مسجل</p>
         </div>
-        <button onClick={() => { setSelectedDoctor(null); setIsEditing(false); setShowModal(true); }} style={styles.addBtn}>
-          + إضافة طبيب
-        </button>
+    <PermissionGuard permission={Permissions.Doctors.Create}>
+  <button onClick={() => { setSelectedDoctor(null); setIsEditing(false); setShowModal(true); }} style={styles.addBtn}>
+    + إضافة طبيب
+  </button>
+</PermissionGuard>
       </div>
 
       {/* Filters */}
@@ -310,18 +314,26 @@ const doctors = data?.doctors;
                     </td>
                     <td style={styles.td}>
                       <div style={styles.actions}>
-                        <button style={styles.editBtn} onClick={() => {
-                          setSelectedDoctor(doctor as any);
-                          setIsEditing(true);
-                          setShowModal(true);
-                        }}>تعديل</button>
-                        <button style={styles.toggleBtn} onClick={() => toggleStatus({ variables: { doctorId: doctor.doctorID } })}>
-                          {doctor.isActive ? "تعطيل" : "تفعيل"}
-                        </button>
-                        <button style={styles.deleteBtn} onClick={() => {
-                          if (window.confirm("هل أنت متأكد من حذف هذا الطبيب؟"))
-                            deleteDoctor({ variables: { doctorId: doctor.doctorID } });
-                        }}>حذف</button>
+              <PermissionGuard permission={Permissions.Doctors.Update}>
+  <button style={styles.editBtn} onClick={() => {
+    setSelectedDoctor(doctor as any);
+    setIsEditing(true);
+    setShowModal(true);
+  }}>تعديل</button>
+</PermissionGuard>
+
+<PermissionGuard permission={Permissions.Doctors.Update}>
+  <button style={styles.toggleBtn} onClick={() => toggleStatus({ variables: { doctorId: doctor.doctorID } })}>
+    {doctor.isActive ? "تعطيل" : "تفعيل"}
+  </button>
+</PermissionGuard>
+
+<PermissionGuard permission={Permissions.Doctors.Delete}>
+  <button style={styles.deleteBtn} onClick={() => {
+    if (window.confirm("هل أنت متأكد من حذف هذا الطبيب؟"))
+      deleteDoctor({ variables: { doctorId: doctor.doctorID } });
+  }}>حذف</button>
+</PermissionGuard>
                       </div>
                     </td>
                   </tr>

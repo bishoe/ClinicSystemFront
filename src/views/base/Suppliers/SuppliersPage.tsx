@@ -17,6 +17,8 @@ import {
 } from '@coreui/icons';
 import {  CreateSupplierInput, SupplierListDto, UpdateSupplierInput } from '../Inventory/Inventory.types';
 import { useSupplier, useSupplierMutations, useSuppliers } from './useSuppliers';
+import PermissionGuard from '../Login/auth/PermissionGuard';
+import { Permissions } from '../Login/auth/permissions';
 
  
 
@@ -163,14 +165,24 @@ const SuppliersPage: React.FC = () => {
           </h2>
           <p className="text-muted small mb-0">إجمالي {totalCount} مورد</p>
         </div>
-        <CButton
+        {/* <CButton
           color="primary"
           className="inv-btn-add d-flex align-items-center gap-2"
           onClick={() => setShowCreateModal(true)}
         >
           <CIcon icon={cilPlus} />
           إضافة مورد جديد
-        </CButton>
+        </CButton> */}<PermissionGuard permission={Permissions.Suppliers.Create}>
+  <CButton
+    color="primary"
+    className="inv-btn-add d-flex align-items-center gap-2"
+    onClick={() => setShowCreateModal(true)}
+  >
+    <CIcon icon={cilPlus} />
+    إضافة مورد جديد
+  </CButton>
+</PermissionGuard>
+
       </div>
 
       {/* ── Filters Card ──────────────────────────────────── */}
@@ -321,7 +333,7 @@ const SuppliersPage: React.FC = () => {
                       </CTableDataCell>
 
                       <CTableDataCell className="text-center">
-                        <div className="d-flex justify-content-center gap-1">
+                        {/* <div className="d-flex justify-content-center gap-1">
                           <CButton
                             color="info"
                             variant="ghost"
@@ -350,7 +362,40 @@ const SuppliersPage: React.FC = () => {
                           >
                             <CIcon icon={cilTrash} />
                           </CButton>
-                        </div>
+                        </div> */}<div className="d-flex justify-content-center gap-1">
+  <CButton
+    color="info"
+    variant="ghost"
+    size="sm"
+    title="عرض الأصناف"
+    onClick={() => openDetail(s)}
+  >
+    <i className="fas fa-eye" />
+  </CButton>
+  <PermissionGuard permission={Permissions.Suppliers.Update}>
+    <CButton
+      color="warning"
+      variant="ghost"
+      size="sm"
+      title="تعديل"
+      onClick={() => openEdit(s)}
+    >
+      <CIcon icon={cilPencil} />
+    </CButton>
+  </PermissionGuard>
+  <PermissionGuard permission={Permissions.Suppliers.Delete}>
+    <CButton
+      color="danger"
+      variant="ghost"
+      size="sm"
+      title="حذف"
+      onClick={() => openDelete(s)}
+      disabled={s.itemsCount > 0}
+    >
+      <CIcon icon={cilTrash} />
+    </CButton>
+  </PermissionGuard>
+</div>
                       </CTableDataCell>
                     </CTableRow>
                   ))
@@ -586,14 +631,24 @@ const SuppliersPage: React.FC = () => {
         </CModalBody>
         <CModalFooter>
           <CButton color="light" onClick={() => setShowDeleteModal(false)}>إلغاء</CButton>
-          <CButton
+          {/* <CButton
             color="danger"
             onClick={handleDelete}
             disabled={deleting || (selectedSupplier?.itemsCount ?? 0) > 0}
           >
             {deleting ? <CSpinner size="sm" className="me-2" /> : <CIcon icon={cilTrash} className="me-2" />}
             نعم، احذف
-          </CButton>
+          </CButton> */}<PermissionGuard permission={Permissions.Suppliers.Delete}>
+  <CButton
+    color="danger"
+    onClick={handleDelete}
+    disabled={deleting || (selectedSupplier?.itemsCount ?? 0) > 0}
+  >
+    {deleting ? <CSpinner size="sm" className="me-2" /> : <CIcon icon={cilTrash} className="me-2" />}
+    نعم، احذف
+  </CButton>
+</PermissionGuard>
+
         </CModalFooter>
       </CModal>
 

@@ -50,7 +50,7 @@ const AppHeaderDropdown: React.FC = () => {
     document.cookie = "user_data=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
 
     // روح login
-    navigate('/base/Login');
+    navigate('/base/LoginPage');
   };
 
   return (

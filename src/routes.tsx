@@ -98,140 +98,401 @@ interface RouteItem {
   permission?: string;
 }
 
-const routes: RouteItem[] = [
+// const routes: RouteItem[] = [
+//   { path: '/', exact: true, name: 'Home' },
+//   { path: '/dashboard', name: 'Dashboard', element: Dashboard },
+
+ 
+//   // ── No-permission pages ───────────────────────────────────────────────────
+//   { path: '/base/LoginPage', name: 'تسجيل الدخول', element: LoginPage },
+//  { path: '/base/patient-records', name: 'Patient Records', element: PatientRecordsDashboard },
+// { path: '/base/create-visit', name: 'Create Visit', element: CreatePatientVisit },
+// { path: '/patient-records/create-visit', name: 'Create Visit', element: CreatePatientVisit },
+
+// { path: '/base/InventoryPage', name: 'InventoryPage', element: InventoryPage },
+// { path: '/base/InventoryDashboard', name: 'InventoryDashboard', element: InventoryDashboard },
+// { path: '/base/SuppliersPage', name: 'SuppliersPage', element: SuppliersPage },
+// { path: '/base/AccountStatementPage', name: 'AccountStatementPage', element: AccountStatementPage },
+// { path: '/base/RevenueReportPage', name: 'RevenueReportPage', element: RevenueReportPage },
+
+
+// { path: '/base/DebtReportPage', name: 'DebtReportPage', element: DebtReportPage },
+
+// { path: '/base/ExpenseReport', name: 'ExpenseReport', element: ExpenseReport },
+// { path: '/base/MostRequestedServices', name: 'MostRequestedServices', element: MostRequestedServices },
+// { path: '/base/InventoryReportPage', name: 'InventoryReportPage', element: InventoryReportPage },
+
+
+ 
+// { path: '/base/NewPatientsReport', name: 'NewPatientsReport', element: NewPatientsReport },
+
+// { path: '/base/InactivePatientsReport', name: 'InactivePatientsReport', element: InactivePatientsReport },
+
+// { path: '/base/DailyWeeklyAppointmentsReport', name: 'DailyWeeklyAppointmentsReport', element: DailyWeeklyAppointmentsReport },
+
+// { path: '/base/CancellationReport', name: 'CancellationReport', element: CancellationReport },
+
+// { path: '/base/DoctorUtilizationReport', name: 'DoctorUtilizationReport', element: DoctorUtilizationReport },
+
+// { path: '/base/PatientProfilePage', name: 'PatientProfilePage', element: PatientProfilePage },
+
+// { path: '/base/TreatmentPlansReport', name: 'TreatmentPlansReport', element: TreatmentPlansReport },
+
+// { path: '/base/InBodyTrackingPage', name: 'InBodyTrackingPage', element: InBodyTrackingPage },
+
+// { path: '/base/MostPrescribedDrugs', name: 'MostPrescribedDrugs', element: MostPrescribedDrugs },
+
+// { path: '/base/EmployeeAttendanceReport', name: 'EmployeeAttendanceReport', element: EmployeeAttendanceReport },
+
+// { path: '/base/EmployeeShiftsReport', name: 'EmployeeShiftsReport', element: EmployeeShiftsReport },
+
+
+
+
+
+// { path: '/base/PatientHistoryPage', name: 'PatientHistoryPage', element: PatientHistoryPage },
+ 
+// { path: '/base/standard-plans', name: 'Standard Plans', element: StandardTreatmentPlans },
+//   { 
+//   path: '/base/UserManager', 
+//   element: UserManager,
+//   permission: Permissions.Users.View 
+// },
+// { 
+//   path: '/base/CreateUserPage', 
+//   element: CreateUserPage,
+//   permission: Permissions.Users.Create 
+// },
+// { 
+//   path: '/base/RolesPage', 
+//   element: RolesPage,
+//   permission: Permissions.Roles.View        // ← أضف
+// },
+// { 
+//   path: '/base/PermissionsPage', 
+//   element: PermissionsPage,
+//   permission: Permissions.Roles.View        // ← أضف
+// },
+// { 
+//   path: '/base/BranchesPage', 
+//   element: BranchesPage,
+//   permission: Permissions.Branches.View     // ← محتاج تضيف في DB
+// },
+// { 
+//   path: '/base/ClinicsPage', 
+//   element: ClinicsPage,
+//   permission: Permissions.Clinics.View      // ← محتاج تضيف في DB
+// },
+// { 
+//   path: '/base/AppointmentTypesPage', 
+//   element: AppointmentTypesPage,
+//   permission: Permissions.Appointments.View 
+// },
+// { 
+//   path: '/base/PatientsPage', 
+//   element: PatientsPage,
+//   permission: Permissions.Patients.View 
+// },
+// { 
+//   path: '/base/DoctorsPage', 
+//   element: DoctorsPage,
+//   // permission: Permissions.Patients.View 
+// },
+// { 
+//   path: '/base/EmployeesPage', 
+//   element: EmployeesPage,
+//     permission: Permissions.Employees.View,
+ 
+ 
+//  },
+// { 
+//   path: '/base/AppointmentsPage', 
+//   element: AppointmentsPage,
+//   permission: Permissions.Patients.View 
+// },
+// { 
+//   path: '/base/ShiftsPage', 
+//     element: ShiftsPage,
+// permission: Permissions.Shifts.View
+//  },
+
+// { path: '/base/Invoicespage', element: Invoicespage },
+ 
+//  { path: '/base/ExpensesPage', element: ExpensesPage },
+
+
+
+// { path: '/base/ShiftSettingsPage', element: ShiftSettingsPage },
+// { path: '/base/AttendancePage', element: AttendancePage },
+// { path: '/base/MedicalRecordsPage', element: MedicalRecordsPage },
+
+// { path: '/base/TreatmentPlans', element: TreatmentPlans },
+ 
+// { path: '/base/MedicalAttachmentsPage', element: MedicalAttachmentsPage },
+// { path: '/base/TreatmentPlansPage', element: TreatmentPlansPage },
+//  { path: '/base/ServicesPage', element: ServicesPage },
+
+  
+  const routes: RouteItem[] = [
   { path: '/', exact: true, name: 'Home' },
   { path: '/dashboard', name: 'Dashboard', element: Dashboard },
 
- 
-  // ── No-permission pages ───────────────────────────────────────────────────
+  // ── Pages with Permissions ────────────────────────────────────────────────
   { path: '/base/LoginPage', name: 'تسجيل الدخول', element: LoginPage },
- { path: '/base/patient-records', name: 'Patient Records', element: PatientRecordsDashboard },
-{ path: '/base/create-visit', name: 'Create Visit', element: CreatePatientVisit },
-{ path: '/patient-records/create-visit', name: 'Create Visit', element: CreatePatientVisit },
-
-{ path: '/base/InventoryPage', name: 'InventoryPage', element: InventoryPage },
-{ path: '/base/InventoryDashboard', name: 'InventoryDashboard', element: InventoryDashboard },
-{ path: '/base/SuppliersPage', name: 'SuppliersPage', element: SuppliersPage },
-{ path: '/base/AccountStatementPage', name: 'AccountStatementPage', element: AccountStatementPage },
-{ path: '/base/RevenueReportPage', name: 'RevenueReportPage', element: RevenueReportPage },
-
-
-{ path: '/base/DebtReportPage', name: 'DebtReportPage', element: DebtReportPage },
-
-{ path: '/base/ExpenseReport', name: 'ExpenseReport', element: ExpenseReport },
-{ path: '/base/MostRequestedServices', name: 'MostRequestedServices', element: MostRequestedServices },
-{ path: '/base/InventoryReportPage', name: 'InventoryReportPage', element: InventoryReportPage },
-
-
- 
-{ path: '/base/NewPatientsReport', name: 'NewPatientsReport', element: NewPatientsReport },
-
-{ path: '/base/InactivePatientsReport', name: 'InactivePatientsReport', element: InactivePatientsReport },
-
-{ path: '/base/DailyWeeklyAppointmentsReport', name: 'DailyWeeklyAppointmentsReport', element: DailyWeeklyAppointmentsReport },
-
-{ path: '/base/CancellationReport', name: 'CancellationReport', element: CancellationReport },
-
-{ path: '/base/DoctorUtilizationReport', name: 'DoctorUtilizationReport', element: DoctorUtilizationReport },
-
-{ path: '/base/PatientProfilePage', name: 'PatientProfilePage', element: PatientProfilePage },
-
-{ path: '/base/TreatmentPlansReport', name: 'TreatmentPlansReport', element: TreatmentPlansReport },
-
-{ path: '/base/InBodyTrackingPage', name: 'InBodyTrackingPage', element: InBodyTrackingPage },
-
-{ path: '/base/MostPrescribedDrugs', name: 'MostPrescribedDrugs', element: MostPrescribedDrugs },
-
-{ path: '/base/EmployeeAttendanceReport', name: 'EmployeeAttendanceReport', element: EmployeeAttendanceReport },
-
-{ path: '/base/EmployeeShiftsReport', name: 'EmployeeShiftsReport', element: EmployeeShiftsReport },
-
-
-
-
-
-{ path: '/base/PatientHistoryPage', name: 'PatientHistoryPage', element: PatientHistoryPage },
- 
-{ path: '/base/standard-plans', name: 'Standard Plans', element: StandardTreatmentPlans },
   { 
-  path: '/base/UserManager', 
-  element: UserManager,
-  permission: Permissions.Users.View 
-},
-{ 
-  path: '/base/CreateUserPage', 
-  element: CreateUserPage,
-  permission: Permissions.Users.Create 
-},
-{ 
-  path: '/base/RolesPage', 
-  element: RolesPage,
-  permission: Permissions.Roles.View        // ← أضف
-},
-{ 
-  path: '/base/PermissionsPage', 
-  element: PermissionsPage,
-  permission: Permissions.Roles.View        // ← أضف
-},
-{ 
-  path: '/base/BranchesPage', 
-  element: BranchesPage,
-  permission: Permissions.Branches.View     // ← محتاج تضيف في DB
-},
-{ 
-  path: '/base/ClinicsPage', 
-  element: ClinicsPage,
-  permission: Permissions.Clinics.View      // ← محتاج تضيف في DB
-},
-{ 
-  path: '/base/AppointmentTypesPage', 
-  element: AppointmentTypesPage,
-  permission: Permissions.Appointments.View 
-},
-{ 
-  path: '/base/PatientsPage', 
-  element: PatientsPage,
-  permission: Permissions.Patients.View 
-},
-{ 
-  path: '/base/DoctorsPage', 
-  element: DoctorsPage,
-  // permission: Permissions.Patients.View 
-},
-{ 
-  path: '/base/EmployeesPage', 
-  element: EmployeesPage,
-  // permission: Permissions.Patients.View 
-},
-{ 
-  path: '/base/AppointmentsPage', 
-  element: AppointmentsPage,
-  // permission: Permissions.Patients.View 
-},
-{ 
-  path: '/base/ShiftsPage', 
+    path: '/base/patient-records', 
+    name: 'Patient Records', 
+    element: PatientRecordsDashboard,
+    permission: Permissions.PatientRecords.View 
+  },
+  { 
+    path: '/base/create-visit', 
+    name: 'Create Visit', 
+    element: CreatePatientVisit,
+    permission: Permissions.PatientVisits.View 
+  },
+  { 
+    path: '/patient-records/create-visit', 
+    name: 'Create Visit', 
+    element: CreatePatientVisit,
+    permission: Permissions.PatientVisits.View 
+  },
+  { 
+    path: '/base/InventoryPage', 
+    name: 'InventoryPage', 
+    element: InventoryPage,
+    permission: Permissions.Inventory.View 
+  },
+  { 
+    path: '/base/InventoryDashboard', 
+    name: 'InventoryDashboard', 
+    element: InventoryDashboard,
+    permission: Permissions.InventoryDashboard.View 
+  },
+  { 
+    path: '/base/SuppliersPage', 
+    name: 'SuppliersPage', 
+    element: SuppliersPage,
+    permission: Permissions.Suppliers.View 
+  },
+  { 
+    path: '/base/AccountStatementPage', 
+    name: 'AccountStatementPage', 
+    element: AccountStatementPage,
+    permission: Permissions.AccountStatements.View 
+  },
+  { 
+    path: '/base/RevenueReportPage', 
+    name: 'RevenueReportPage', 
+    element: RevenueReportPage,
+    permission: Permissions.RevenueReports.View 
+  },
+  { 
+    path: '/base/DebtReportPage', 
+    name: 'DebtReportPage', 
+    element: DebtReportPage,
+    permission: Permissions.DebtReports.View 
+  },
+  { 
+    path: '/base/ExpenseReport', 
+    name: 'ExpenseReport', 
+    element: ExpenseReport,
+    permission: Permissions.ExpenseReports.View 
+  },
+  { 
+    path: '/base/MostRequestedServices', 
+    name: 'MostRequestedServices', 
+    element: MostRequestedServices,
+    permission: Permissions.MostRequestedServicesReports.View 
+  },
+  { 
+    path: '/base/InventoryReportPage', 
+    name: 'InventoryReportPage', 
+    element: InventoryReportPage,
+  },
+  { 
+    path: '/base/NewPatientsReport', 
+    name: 'NewPatientsReport', 
+    element: NewPatientsReport,
+    permission: Permissions.NewPatientsReports.View 
+  },
+  { 
+    path: '/base/InactivePatientsReport', 
+    name: 'InactivePatientsReport', 
+    element: InactivePatientsReport,
+    permission: Permissions.InactivePatientsReports.View 
+  },
+  { 
+    path: '/base/DailyWeeklyAppointmentsReport', 
+    name: 'DailyWeeklyAppointmentsReport', 
+    element: DailyWeeklyAppointmentsReport,
+    permission: Permissions.AppointmentReports.View 
+  },
+  { 
+    path: '/base/CancellationReport', 
+    name: 'CancellationReport', 
+    element: CancellationReport,
+    permission: Permissions.CancellationReports.View 
+  },
+  { 
+    path: '/base/DoctorUtilizationReport', 
+    name: 'DoctorUtilizationReport', 
+    element: DoctorUtilizationReport,
+    permission: Permissions.DoctorUtilizationReports.View 
+  },
+  { 
+    path: '/base/PatientProfilePage', 
+    name: 'PatientProfilePage', 
+    element: PatientProfilePage,
+    permission: Permissions.PatientProfiles.View 
+  },
+  { 
+    path: '/base/TreatmentPlansReport', 
+    name: 'TreatmentPlansReport', 
+    element: TreatmentPlansReport,
+    permission: Permissions.TreatmentPlanReports.View 
+  },
+  { 
+    path: '/base/InBodyTrackingPage', 
+    name: 'InBodyTrackingPage', 
+    element: InBodyTrackingPage,
+    permission: Permissions.InBodyTracking.View 
+  },
+  { 
+    path: '/base/MostPrescribedDrugs', 
+    name: 'MostPrescribedDrugs', 
+    element: MostPrescribedDrugs,
+    permission: Permissions.MostPrescribedDrugsReports.View 
+  },
+  { 
+    path: '/base/EmployeeAttendanceReport', 
+    name: 'EmployeeAttendanceReport', 
+    element: EmployeeAttendanceReport,
+    permission: Permissions.EmployeeAttendanceReports.View 
+  },
+  { 
+    path: '/base/EmployeeShiftsReport', 
+    name: 'EmployeeShiftsReport', 
+    element: EmployeeShiftsReport,
+    permission: Permissions.EmployeeShiftsReports.View 
+  },
+  { 
+    path: '/base/PatientHistoryPage', 
+    name: 'PatientHistoryPage', 
+    element: PatientHistoryPage,
+    permission: Permissions.PatientHistory.View 
+  },
+  { 
+    path: '/base/standard-plans', 
+    name: 'Standard Plans', 
+    element: StandardTreatmentPlans,
+    permission: Permissions.StandardTreatmentPlans.View 
+  },
+  { 
+    path: '/base/UserManager', 
+    element: UserManager,
+    permission: Permissions.Users.View 
+  },
+  { 
+    path: '/base/CreateUserPage', 
+    element: CreateUserPage,
+    permission: Permissions.Users.Create 
+  },
+  { 
+    path: '/base/RolesPage', 
+    element: RolesPage,
+    permission: Permissions.Roles.View 
+  },
+  { 
+    path: '/base/PermissionsPage', 
+    element: PermissionsPage,
+    permission: Permissions.Roles.View 
+  },
+  { 
+    path: '/base/BranchesPage', 
+    element: BranchesPage,
+    permission: Permissions.Branches.View 
+  },
+  { 
+    path: '/base/ClinicsPage', 
+    element: ClinicsPage,
+    permission: Permissions.Clinics.View 
+  },
+  { 
+    path: '/base/AppointmentTypesPage', 
+    element: AppointmentTypesPage,
+    permission: Permissions.Appointments.View 
+  },
+  { 
+    path: '/base/PatientsPage', 
+    element: PatientsPage,
+    permission: Permissions.Patients.View 
+  },
+  { 
+    path: '/base/DoctorsPage', 
+    element: DoctorsPage,
+    permission: Permissions.Doctors.View 
+  },
+  { 
+    path: '/base/EmployeesPage', 
+    element: EmployeesPage,
+    permission: Permissions.Employees.View 
+  },
+  { 
+    path: '/base/AppointmentsPage', 
+    element: AppointmentsPage,
+    permission: Permissions.Appointments.View 
+  },
+  { 
+    path: '/base/ShiftsPage', 
     element: ShiftsPage,
-
- },
-
-{ path: '/base/Invoicespage', element: Invoicespage },
- 
- { path: '/base/ExpensesPage', element: ExpensesPage },
-
-
-
-{ path: '/base/ShiftSettingsPage', element: ShiftSettingsPage },
-{ path: '/base/AttendancePage', element: AttendancePage },
-{ path: '/base/MedicalRecordsPage', element: MedicalRecordsPage },
-
-{ path: '/base/TreatmentPlans', element: TreatmentPlans },
- 
-{ path: '/base/MedicalAttachmentsPage', element: MedicalAttachmentsPage },
-{ path: '/base/TreatmentPlansPage', element: TreatmentPlansPage },
- { path: '/base/ServicesPage', element: ServicesPage },
-
-  
-  
+    permission: Permissions.Shifts.View 
+  },
+  { 
+    path: '/base/Invoicespage', 
+    element: Invoicespage,
+    permission: Permissions.Invoices.View 
+  },
+  { 
+    path: '/base/ExpensesPage', 
+    element: ExpensesPage,
+    permission: Permissions.Expenses.View 
+  },
+  { 
+    path: '/base/ShiftSettingsPage', 
+    element: ShiftSettingsPage,
+    permission: Permissions.ShiftSettings.View 
+  },
+  { 
+    path: '/base/AttendancePage', 
+    element: AttendancePage,
+    permission: Permissions.Attendance.View 
+  },
+  { 
+    path: '/base/MedicalRecordsPage', 
+    element: MedicalRecordsPage,
+    permission: Permissions.MedicalRecords.View 
+  },
+  { 
+    path: '/base/TreatmentPlans', 
+    element: TreatmentPlans,
+    permission: Permissions.TreatmentPlans.View 
+  },
+  { 
+    path: '/base/MedicalAttachmentsPage', 
+    element: MedicalAttachmentsPage,
+    permission: Permissions.MedicalAttachments.View 
+  },
+  { 
+    path: '/base/TreatmentPlansPage', 
+    element: TreatmentPlansPage,
+    permission: Permissions.TreatmentPlans.View 
+  },
+  { 
+    path: '/base/ServicesPage', 
+    element: ServicesPage,
+    permission: Permissions.Services.View 
+  },
   
 
   // ── Theme / UI ────────────────────────────────────────────────────────────

@@ -31,7 +31,8 @@ export default defineConfig(() => {
       })
     ],  server: {
        port: 3000,
-                 https: false,  // ← ضيف ده
+     https: false,  
+   allowedHosts: ['policy-improving-bolt.ngrok-free.dev'],
 
     proxy: {
       '/api': {

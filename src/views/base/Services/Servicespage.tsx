@@ -22,6 +22,8 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 import './services.css';
 import { CreateServiceInput, ServiceListDto, UpdateServiceInput } from './Services';
 import { useServiceCategories, useServiceMutations, useServices } from './Useservices';
+import PermissionGuard from '../Login/auth/PermissionGuard';
+import { Permissions } from '../Login/auth/permissions';
  // ════════════════════════════════════════════════════════════════
 //  ServicesPage
 // ════════════════════════════════════════════════════════════════
@@ -185,14 +187,25 @@ const ServicesPage: React.FC = () => {
           </h2>
           <p className="text-muted small mb-0">إجمالي {allServices.length} خدمة</p>
         </div>
-        <CButton
+        {/* <CButton
           color="primary"
           className="svc-btn-add d-flex align-items-center gap-2"
           onClick={() => setShowCreateModal(true)}
         >
           <CIcon icon={cilPlus} />
           إضافة خدمة
-        </CButton>
+        </CButton> */}
+        <PermissionGuard permission={Permissions.Services.Create}>
+  <CButton
+    color="primary"
+    className="svc-btn-add d-flex align-items-center gap-2"
+    onClick={() => setShowCreateModal(true)}
+  >
+    <CIcon icon={cilPlus} />
+    إضافة خدمة
+  </CButton>
+</PermissionGuard>
+
       </div>
 
       {/* ── KPI Strip ─────────────────────────────────────── */}
@@ -384,14 +397,19 @@ const ServicesPage: React.FC = () => {
                         </CTableDataCell>
 
                         <CTableDataCell className="text-center">
-                          <div className="d-flex justify-content-center gap-1">
-                            <CButton color="warning" variant="ghost" size="sm" onClick={() => openEdit(s)} title="تعديل">
-                              <CIcon icon={cilPencil} />
-                            </CButton>
-                            <CButton color="danger" variant="ghost" size="sm" onClick={() => openDelete(s)} title="حذف">
-                              <CIcon icon={cilTrash} />
-                            </CButton>
-                          </div>
+                         <div className="d-flex justify-content-center gap-1">
+  <PermissionGuard permission={Permissions.Services.Update}>
+    <CButton color="warning" variant="ghost" size="sm" onClick={() => openEdit(s)} title="تعديل">
+      <CIcon icon={cilPencil} />
+    </CButton>
+  </PermissionGuard>
+  <PermissionGuard permission={Permissions.Services.Delete}>
+    <CButton color="danger" variant="ghost" size="sm" onClick={() => openDelete(s)} title="حذف">
+      <CIcon icon={cilTrash} />
+    </CButton>
+  </PermissionGuard>
+</div>
+
                         </CTableDataCell>
                       </CTableRow>
                     ))
@@ -445,13 +463,18 @@ const ServicesPage: React.FC = () => {
                         {s.defaultPrice.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}
                       </span>
                       <div className="d-flex gap-1">
-                        <CButton color="warning" variant="ghost" size="sm" onClick={() => openEdit(s)}>
-                          <CIcon icon={cilPencil} />
-                        </CButton>
-                        <CButton color="danger" variant="ghost" size="sm" onClick={() => openDelete(s)}>
-                          <CIcon icon={cilTrash} />
-                        </CButton>
-                      </div>
+  <PermissionGuard permission={Permissions.Services.Update}>
+    <CButton color="warning" variant="ghost" size="sm" onClick={() => openEdit(s)}>
+      <CIcon icon={cilPencil} />
+    </CButton>
+  </PermissionGuard>
+  <PermissionGuard permission={Permissions.Services.Delete}>
+    <CButton color="danger" variant="ghost" size="sm" onClick={() => openDelete(s)}>
+      <CIcon icon={cilTrash} />
+    </CButton>
+  </PermissionGuard>
+</div>
+
                     </div>
                   </CCardBody>
                 </CCard>
@@ -541,10 +564,12 @@ const ServicesPage: React.FC = () => {
         </CModalBody>
         <CModalFooter>
           <CButton color="light" onClick={() => setShowCreateModal(false)}>إلغاء</CButton>
-          <CButton color="primary" onClick={handleCreate} disabled={creating || !createForm.serviceName}>
-            {creating ? <CSpinner size="sm" className="me-2" /> : <CIcon icon={cilPlus} className="me-2" />}
-            إضافة الخدمة
-          </CButton>
+<PermissionGuard permission={Permissions.Services.Create}>
+  <CButton color="primary" onClick={handleCreate} disabled={creating || !createForm.serviceName}>
+    {creating ? <CSpinner size="sm" className="me-2" /> : <CIcon icon={cilPlus} className="me-2" />}
+    إضافة الخدمة
+  </CButton>
+</PermissionGuard>
         </CModalFooter>
       </CModal>
 
@@ -644,10 +669,13 @@ const ServicesPage: React.FC = () => {
         </CModalBody>
         <CModalFooter>
           <CButton color="light" onClick={() => setShowDeleteModal(false)}>إلغاء</CButton>
-          <CButton color="danger" onClick={handleDelete} disabled={deleting}>
-            {deleting ? <CSpinner size="sm" className="me-2" /> : <CIcon icon={cilTrash} className="me-2" />}
-            نعم، احذف
-          </CButton>
+         <PermissionGuard permission={Permissions.Services.Delete}>
+  <CButton color="danger" onClick={handleDelete} disabled={deleting}>
+    {deleting ? <CSpinner size="sm" className="me-2" /> : <CIcon icon={cilTrash} className="me-2" />}
+    نعم، احذف
+  </CButton>
+</PermissionGuard>
+
         </CModalFooter>
       </CModal>
 

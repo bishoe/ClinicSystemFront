@@ -6,6 +6,8 @@ import "./employees.css";
 import { EmployeeFilterInput, EmployeeDto, EmployeeListDto, PaginatedEmployees } from "./EmployeeListDto";
 import EmployeeModal from "./Employeemodal";
 import { GET_EMPLOYEES, GET_EMPLOYEE_BY_ID, DELETE_EMPLOYEE, TOGGLE_EMPLOYEE_STATUS } from "./Employeequeries";
+import PermissionGuard from "../Login/auth/PermissionGuard";
+import { Permissions } from "../Login/auth/permissions";
 
 const EmployeesPage: React.FC = () => {
   // ─────────────────── State ───────────────────
@@ -151,10 +153,16 @@ console.log("FULL EMP:", JSON.stringify(data, null, 2));
                 </p>
               </div>
             </div>
-            <button className="btn emp-btn-primary" onClick={handleOpenCreate}>
+            {/* <button className="btn emp-btn-primary" onClick={handleOpenCreate}>
               <i className="fas fa-user-plus me-2" />
               إضافة موظف
-            </button>
+            </button> */}
+            <PermissionGuard permission={Permissions.Employees.Create}>
+  <button className="btn btn-primary" onClick={handleOpenCreate}> 
+    إضافة موظف
+  </button>
+</PermissionGuard>
+
           </div>
         </div>
       </div>
@@ -317,6 +325,8 @@ console.log("FULL EMP:", JSON.stringify(data, null, 2));
                         })}
                       </td>
                       <td>
+                                                  <PermissionGuard permission={Permissions.Employees.Update}>
+
                         <button
                           className={`emp-status-badge ${emp.isActive ? "active" : "inactive"}`}
                           onClick={() => handleToggle(emp)}
@@ -325,9 +335,12 @@ console.log("FULL EMP:", JSON.stringify(data, null, 2));
                           <i className={`fas fa-${emp.isActive ? "circle-check" : "circle-xmark"} me-1`} />
                           {emp.isActive ? "نشط" : "معطل"}
                         </button>
+                        </PermissionGuard>
                       </td>
                       <td>
                         <div className="d-flex gap-1 justify-content-center">
+                          <PermissionGuard permission={Permissions.Employees.Update}>
+
                           <button
                             className="btn emp-action-btn edit"
                             onClick={() => handleOpenEdit(emp)}
@@ -339,6 +352,11 @@ console.log("FULL EMP:", JSON.stringify(data, null, 2));
                               : <i className="fas fa-pen" />
                             }
                           </button>
+                          </PermissionGuard>
+
+ 
+                          <PermissionGuard permission={Permissions.Employees.Delete}>
+
                           <button
                             className="btn emp-action-btn delete"
                             onClick={() => handleDelete(emp)}
@@ -347,6 +365,8 @@ console.log("FULL EMP:", JSON.stringify(data, null, 2));
                           >
                             <i className="fas fa-trash" />
                           </button>
+                          </PermissionGuard>
+
                         </div>
                       </td>
                     </tr>

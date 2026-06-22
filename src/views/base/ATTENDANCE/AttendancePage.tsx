@@ -9,6 +9,8 @@ import {
   DELETE_ATTENDANCE,
   GET_EMPLOYEES_DROPDOWN,
 } from "./ATTENDANCE_FIELDS";
+import PermissionGuard from "../Login/auth/PermissionGuard";
+import { Permissions } from "../Login/auth/permissions";
 
 // ─── Utility helpers ──────────────────────────────────────────
 const fmt = (iso: string | null | undefined): string => {
@@ -637,10 +639,17 @@ const AttendancePage: React.FC = () => {
           <h1><i className="fas fa-user-clock me-2" />إدارة الحضور والانصراف</h1>
           <p>تتبع دوامات الموظفين في الوقت الفعلي</p>
         </div>
-        <button className="btn-primary-custom" onClick={openCreate}>
+        {/* <button className="btn-primary-custom" onClick={openCreate}>
           <i className="fas fa-plus" />
           تسجيل حضور جديد
-        </button>
+        </button> */}
+        <PermissionGuard permission={Permissions.Attendance.Create}>
+  <button className="btn-primary-custom" onClick={openCreate}>
+    <i className="fas fa-plus" />
+    تسجيل حضور جديد
+  </button>
+</PermissionGuard>
+
       </div>
 
       <div style={{ padding: "0 1.5rem 2rem" }}>
@@ -781,31 +790,61 @@ const AttendancePage: React.FC = () => {
                         {deleteConfirmId === rec.attendanceID ? (
                           <div className="delete-confirm">
                             <p>هل أنت متأكد من الحذف؟</p>
-                            <button
+                            {/* <button
                               className="btn-danger-sm"
                               disabled={deleting}
                               onClick={() => deleteAttendance({ variables: { id: rec.attendanceID } })}
                             >
                               {deleting ? <i className="fas fa-spinner fa-spin" /> : "نعم، احذف"}
-                            </button>
+                            </button> */}
+                            <PermissionGuard permission={Permissions.Attendance.Delete}>
+  <button
+    className="btn-danger-sm"
+    disabled={deleting}
+    onClick={() => deleteAttendance({ variables: { id: rec.attendanceID } })}
+  >
+    {deleting ? <i className="fas fa-spinner fa-spin" /> : "نعم، احذف"}
+  </button>
+</PermissionGuard>
+
                             <button className="btn-cancel" onClick={() => setDeleteConfirmId(null)}>
                               إلغاء
                             </button>
                           </div>
                         ) : (
+                          // <div style={{ display: "flex", gap: ".25rem" }}>
+                          //   <button className="btn-icon edit" title="تعديل" onClick={() => openEdit(rec)}>
+                          //     <i className="fas fa-pen" />
+                          //   </button>
+                          //   {!rec.clockOut && (
+                          //     <button className="btn-icon clock" title="تسجيل انصراف" onClick={() => openClockOut(rec)}>
+                          //       <i className="fas fa-sign-out-alt" />
+                          //     </button>
+                          //   )}
+                          //   <button className="btn-icon delete" title="حذف" onClick={() => setDeleteConfirmId(rec.attendanceID)}>
+                          //     <i className="fas fa-trash-alt" />
+                          //   </button>
+                          // </div>
                           <div style={{ display: "flex", gap: ".25rem" }}>
-                            <button className="btn-icon edit" title="تعديل" onClick={() => openEdit(rec)}>
-                              <i className="fas fa-pen" />
-                            </button>
-                            {!rec.clockOut && (
-                              <button className="btn-icon clock" title="تسجيل انصراف" onClick={() => openClockOut(rec)}>
-                                <i className="fas fa-sign-out-alt" />
-                              </button>
-                            )}
-                            <button className="btn-icon delete" title="حذف" onClick={() => setDeleteConfirmId(rec.attendanceID)}>
-                              <i className="fas fa-trash-alt" />
-                            </button>
-                          </div>
+  <PermissionGuard permission={Permissions.Attendance.Update}>
+    <button className="btn-icon edit" title="تعديل" onClick={() => openEdit(rec)}>
+      <i className="fas fa-pen" />
+    </button>
+  </PermissionGuard>
+  {!rec.clockOut && (
+    <PermissionGuard permission={Permissions.Attendance.Update}>
+      <button className="btn-icon clock" title="تسجيل انصراف" onClick={() => openClockOut(rec)}>
+        <i className="fas fa-sign-out-alt" />
+      </button>
+    </PermissionGuard>
+  )}
+  <PermissionGuard permission={Permissions.Attendance.Delete}>
+    <button className="btn-icon delete" title="حذف" onClick={() => setDeleteConfirmId(rec.attendanceID)}>
+      <i className="fas fa-trash-alt" />
+    </button>
+  </PermissionGuard>
+</div>
+
                         )}
                       </td>
                     </tr>

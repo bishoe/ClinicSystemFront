@@ -2,6 +2,8 @@
 import { useState, useMemo } from "react";
 import { useQuery, gql } from "@apollo/client";
 import React from "react";
+import PermissionGuard from "../Login/auth/PermissionGuard";
+import { Permissions } from "../Login/auth/permissions";
 
 // 1. كويري جديدة لجلب قائمة المرضى بالكامل للـ Dropdown البحثي
 const GET_ALL_PATIENTS_LOOKUP = gql`
@@ -276,7 +278,10 @@ export default function AccountStatementPage() {
   const overdueCnt = stmt?.invoices.filter(i => isOverdue(i.dueDate, i.status)).length ?? 0;
 
   return (
+          <PermissionGuard permission={Permissions.AccountStatements.View}>
+
     <>
+
       <style dangerouslySetInnerHTML={{ __html: pageStyles }} />
 
       <div className="stmt-page">
@@ -597,7 +602,10 @@ export default function AccountStatementPage() {
         )}
       </div>
     </>
+    </PermissionGuard>
+
   );
+  
 }
 
  

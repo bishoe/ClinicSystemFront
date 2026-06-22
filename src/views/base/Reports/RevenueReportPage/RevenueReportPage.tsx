@@ -521,6 +521,9 @@ import { useQuery, gql } from "@apollo/client";
 import React from "react";
 import { GET_ALL_BRANCHES } from "../../branch/branchQueries";
 
+import PermissionGuard from "../../Login/auth/PermissionGuard"
+import { Permissions } from "../../Login/auth/permissions";
+
 // 1. كويري جلب قائمة الفروع بالكامل
  
 
@@ -645,6 +648,8 @@ export default function RevenueReportPage() {
   );
 
   return (
+      <PermissionGuard permission={Permissions.RevenueReports.View}>
+
     <>
       <style>{`
         .rev-page { background:#f0f4f8; min-height:100vh; padding:24px; font-family:'Segoe UI',Tahoma,Arial,sans-serif; direction:rtl; }
@@ -793,7 +798,7 @@ export default function RevenueReportPage() {
           </div>
         )}
 
-        {/* KPI Cards */}
+
         {r && !loading && (
           <>
             <div className="kpi-grid">
@@ -1055,6 +1060,9 @@ export default function RevenueReportPage() {
           </div>
         )}
       </div>
-    </>
+    </>   
+     </PermissionGuard>
+
+
   );
 }
